@@ -1,0 +1,270 @@
+\section{Introduction}\label{sec:introduction}
+
+Thurston and Winkelnkemper showed how to construct a positive
+cooriented contact structure from an open book on a closed oriented
+three-manifold \cite{TW75}. Giroux showed that the open book
+determines this contact structure up to isotopy and that every
+positive cooriented contact structure arises in this way
+\cite{Gir02}. Since many different open books can support the same contact structure
+$\xi$, it is natural to ask how small the genus of their pages can be.
+
+Etnyre asked for bounds on this minimum in his 2004 paper on
+planar open books \cite{Etn04}. He proved that every overtwisted contact
+structure is supported by a planar open book and used symplectic
+fillings to give examples for which genus zero is impossible. He
+also pointed out that genus one might still suffice for every contact
+structure. Etnyre and Ozbagci later named the minimum the
+\emph{support genus} of $\xi$, written $\sg(\xi)$, and gave an
+example with support genus exactly one
+\cite{EO08}. Ozsv\'ath, Stipsicz
+and Szab\'o found further obstructions to planarity using Heegaard
+Floer homology \cite{OSS05}, and Wendl used holomorphic curves to
+describe the strong symplectic fillings of planar contact manifolds
+\cite{Wen10}. Whether any contact structure has support genus
+greater than one remains open.
+
+Where might we find such an example? In a 2012 note, Massot
+\cite{Mas12} considered the oriented circle bundle of
+Euler number $-1$ over a closed oriented surface of genus $g\geq1$.
+It carries a contact form $\alpha$ whose Reeb flow generates the
+circle action. Massot observed that among all open books compatible
+with $\alpha$, the least possible genus is $g$. This raises
+the question of whether one can lower the genus by varying the
+contact form while keeping its kernel fixed. Massot suggested that
+even with this freedom the minimum might still be $g$, so that
+$\sg(\ker\alpha)=g$.
+
+Baldwin returned to the question in the Kirby problem list. He asks
+whether support genus can exceed one and whether it can be arbitrarily
+large \cite[Problem~3.45(a),(b)]{BKR26}. In Remark~(3) he suggests
+two places to look. The first is to take connected sums of contact
+manifolds of support genus one. Orbegozo Rodriguez and the author
+ruled out this approach by showing that the support genus of a
+contact connected sum is at most the larger of the support genera
+of its summands \cite{ORS26}.
+
+Baldwin's second suggestion is to look for large support genus among
+the contact structures determined by the abstract open books
+$(P_{g,1},\tau_\partial^n)$. Here $P_{g,1}$ is a compact oriented
+surface of genus $g$ with one boundary component, and $\tau_\partial$
+is a positive Dehn twist about a curve parallel to its boundary.
+The idea is to take both the genus $g$ and the number $n$ of positive
+twists to be large. When $n=1$, we recover the contact
+structure considered by Massot.
+In this paper we show that all these contact structures with
+$g,n\geq1$, and many others, have support genus one. Our main
+theorem constructs genus-one open books supporting a broader class
+of contact structures on Seifert fibered three-manifolds.
+
+\subsection{Main results}\label{sec:main-results}
+
+Consider a Seifert fibration $p:Y\to\Sigma_g$ of a closed oriented
+three-manifold over a closed oriented surface of genus $g$, and let
+$\xi$ be a positive cooriented contact structure on $Y$. Choose a
+regular fiber $K$. A nearby fiber gives $K$ its \emph{fiber framing}.
+
+Suppose we isotope $K$ to a Legendrian knot $L$, that is, a knot
+tangent to $\xi$. The \emph{contact framing} of $L$ is represented by a vector field
+along $L$ that is tangent to $\xi$ and transverse to $L$. We measure the
+twisting of this framing relative to the fiber framing transported
+along the isotopy. The supremum of these integers, as both $L$ and
+the isotopy vary, is the \emph{maximal twisting number} of $\xi$
+relative to $p$, denoted by $t(\xi)$ \cite{Mas08}.
+
+Our main result is the following.
+
+\begin{maintheorem}\label{thm:main}
+Let $p:Y\to\Sigma_g$ be a Seifert fibration of a closed oriented
+three-manifold over a closed oriented surface of genus $g\geq1$.
+Suppose that $p$ has at most one exceptional fiber.
+If $\xi$ is a positive cooriented contact structure on $Y$ with
+$t(\xi)=-1$ relative to $p$, then $\sg(\xi)\leq1$.
+\end{maintheorem}
+
+Our first application computes the support genus for the contact structures in Baldwin's suggestion.
+
+\begin{maincorollary}\label{cor:boundary}
+Let $P_{g,1}$ be a compact oriented surface of genus $g\geq1$
+with one boundary component, and let $\tau_\partial$ be a positive
+Dehn twist about a curve parallel to its boundary. For $n\geq0$, let
+$(Y_{g,n},\xi_{g,n})$ be the contact manifold determined by the
+abstract open book $(P_{g,1},\tau_\partial^n)$.
+If $n\geq1$, then $\sg(\xi_{g,n})=1$.
+\end{maincorollary}
+
+For $n=0$ the monodromy is the identity and the contact structure
+is planar (Remark~\ref{rem:identity-monodromy}). When $n=1$, we recover Massot's example on the circle bundle of
+Euler number $-1$ over $\Sigma_g$. This example also generalizes
+in another direction. We can keep the base $\Sigma_g$ fixed and
+allow the circle bundle to have any negative Euler number. On each
+such bundle, the construction of Boothby and Wang \cite{BW58} gives
+a contact form whose Reeb flow is the circle action. Its kernel is
+called the \emph{Boothby--Wang contact structure}.
+
+\begin{maincorollary}\label{cor:bw}
+Let $Y$ be the oriented circle bundle of Euler number $-d$ over a
+closed oriented surface of genus $g$, where $g,d\geq1$. Its
+Boothby--Wang contact structure has support genus one. It is supported
+by an open book on $Y$ corresponding to the abstract open book
+$(P_{g,d},\tau_{\delta_1}\cdots\tau_{\delta_d})$.
+Here $P_{g,d}$ is a compact oriented surface of genus $g$ with
+$d$ boundary components, and $\tau_{\delta_i}$ is a positive Dehn twist
+about a curve $\delta_i$ parallel to the $i$th boundary component.
+\end{maincorollary}
+
+There is also a consequence for Stein fillings. A \emph{Stein filling}
+of $(Y,\xi)$ is a compact Stein surface whose strictly pseudoconvex
+boundary, with its induced contact structure, is contactomorphic
+to $(Y,\xi)$. Baykur and Van Horn-Morris \cite{BV18}
+observed that it was open whether the Euler characteristics of the
+Stein fillings of a fixed contact manifold of support genus one are
+bounded above. Corollary~\ref{cor:boundary} lets us answer this
+question using fillings that are already known.
+
+\begin{maincorollary}\label{cor:fillings}
+Fix $g\geq3$ and $n=1$, or $g\geq2$ and $n\geq2$. Let
+$(Y_{g,n},\xi_{g,n})$ be the contact manifold determined by the
+abstract open book $(P_{g,1},\tau_\partial^n)$, where
+$P_{g,1}$ has genus $g$ and one boundary component and
+$\tau_\partial$ is a positive Dehn twist about a curve parallel to its boundary.
+Then $\sg(\xi_{g,n})=1$, and $(Y_{g,n},\xi_{g,n})$ admits Stein
+fillings of arbitrarily large Euler characteristic.
+\end{maincorollary}
+
+\begin{proof}
+In these ranges, Baykur, Monden and Van Horn-Morris
+\cite[Theorems~A and~B(2)]{BMV17} give arbitrarily long
+factorizations of $\tau_\partial^n$ into positive Dehn twists about
+nonseparating curves. See also the earlier constructions of Dalyan,
+Korkmaz and Pamuk \cite{DKP15}. A factorization of length $\ell$
+gives a Stein filling obtained by attaching $\ell$ two-handles to
+$P_{g,1}\times D^2$ \cite[Section~1.3 and Theorem~5]{AO01},
+so its Euler characteristic is
+$1-2g+\ell$. Corollary~\ref{cor:boundary} gives $\sg(\xi_{g,n})=1$.
+\end{proof}
+
+\subsection{A guide to the paper and the proof of the main theorem}\label{sec:strategy}
+
+Section~\ref{sec:preliminaries} collects the definitions and standard
+results used throughout the paper. We recommend that readers with a
+working knowledge of three-dimensional contact topology begin with
+Section~\ref{sec:constructions} and consult the preliminaries as needed
+for notation and conventions. Readers interested primarily in the
+paper's original contribution can go directly to
+Section~\ref{sec:main-proof} for the proof of Theorem~\ref{thm:main}.
+
+Section~\ref{sec:constructions} recalls two constructions from the
+literature in the form we need for the proof. We first
+consider the bundle of cooriented lines $\pi:V\to\Sigma_g$ with its
+canonical contact structure $\xiCan$. Adapting a construction of
+Giroux \cite{Gir91}, Massot uses a Morse function on $\Sigma_g$ to
+obtain a genus-one open book supporting $\xiCan$ \cite{Mas12}.
+His construction also shows that a Legendrian fiber of $\pi$ lies in
+the interior of one of the pages. The second construction starts
+with any Legendrian knot in the interior of a
+page of an open book supporting a given contact structure. Following
+Ozbagci and Onaran \cite{Ozb06,Ona10}, we explain how to place the
+components of a link obtained from that knot by successive Legendrian
+push-offs and stabilizations on distinct pages of an open book
+supporting the same contact structure, without increasing the
+genus.
+
+To prove Theorem~\ref{thm:main} in Section~\ref{sec:main-proof},
+we begin by showing that $(Y,\xi)$ is either contactomorphic to
+$(V,\xiCan)$ or obtained from it by nonzero rational contact surgery
+on a Legendrian fiber. To see why, we put $\xi$ in Massot's normal form
+by an isotopy \cite{Mas08}. Outside the preimage of a suitable disk
+in $\Sigma_g$, the contact planes project to cooriented lines on the
+base. Since $t(\xi)=-1$, going once around a fiber traces out each
+such line at the base point exactly once. This identifies the
+contact structure there with $\xiCan$ over the same part of the
+base. In $V$, the preimage of the disk is a standard Legendrian
+neighborhood of a fiber. In $Y$, it is a solid torus because there
+is at most one exceptional fiber. To recover $(Y,\xi)$ we glue this solid torus, with its given tight
+contact structure, to the exterior of the Legendrian fiber. If the
+meridians agree, we recover $(V,\xiCan)$ itself. Otherwise this
+gluing is the required contact surgery. The two constructions of Section~\ref{sec:constructions} now fit
+together. We can choose the genus-one open book on $V$ so that the
+fiber on which we do surgery lies on a page. Ding and Geiges
+\cite{DG01,DG04} replace the prescribed surgery by contact
+$\pm1$-surgeries on a link of the kind considered in
+Section~\ref{sec:placement}, so we can put its components on
+distinct pages while keeping the genus one. Each surgery then
+changes the monodromy by a Dehn twist and leaves the topology of the page
+unchanged. This gives a genus-one open book on $Y$ supporting $\xi$.
+
+In Section~\ref{sec:applications} we prove
+Corollaries~\ref{cor:boundary} and~\ref{cor:bw}.
+
+\medskip
+\noindent\textbf{Figures and animations.}
+While writing this paper, I wanted to draw a genus-one open book
+supporting the contact structure $\xi_{2,1}$ determined by the abstract
+open book $(P_{2,1},\tau_\partial)$. The idea was to give the reader a
+three-dimensional model of the ambient manifold, with a slider to move
+through the pages and contact planes drawn at a few points so one could
+see how the pages sit relative to them.
+
+I started by drawing the base surface $\Sigma_2$ as an octagon with
+opposite sides identified by translation. This gives a common way to
+picture the two circle bundles that appear in the proof: the bundle
+$V$ of cooriented lines of $\Sigma_2$ and the circle bundle $Y_{2,1}$.
+The first step was to draw a Morse function on the octagon and use
+Massot's construction to draw the resulting genus-one open book on
+$V$. The plan was then to perform three trivial positive stabilizations
+of this open book, place the components of the Legendrian surgery link
+on distinct pages, and carry out the contact surgeries to reach
+$(Y_{2,1},\xi_{2,1})$.
+
+The Morse function and the open book on $V$ came out much as I had
+hoped. In theory, the next step is clear. The proof tells us how to
+positively stabilize the open book so that it still supports $\xiCan$
+and the components of the surgery link lie on distinct pages.
+The difficulty was in turning that construction into a precise plot.
+I had already fixed a concrete model for $V$ and its contact planes,
+and I wanted to draw the stabilized pages in those same coordinates,
+so that one could see how the new open book sits in the same contact
+manifold. I tried several ways of doing this, but none gave a picture
+I found particularly clear or pleasing to look at.
+
+So I decided to stop the illustrations in the paper at the open book
+on $V$. Section~\ref{sec:genus-two-example} shows the Morse function
+and one page of this open book, with the Legendrian fiber visible in
+its interior.
+
+The \companionlink{interactive animations accompanying this paper}
+show the Morse function and the open book on $V$.
+I plan to include some of the later attempts there as well. Some are
+prettier than others, and I may revisit them over time.
+
+\medskip
+\noindent\textbf{AI statement and scope of the paper.}
+This paper began with a single question I asked ChatGPT 6 Pro:
+``Can you prove that the contact structures supported by
+$(P_g,\tau_\partial)$ all have support genus equal to one?''
+The argument it gave went further than I had asked. It first proved
+Theorem~\ref{thm:main} and then deduced Corollary~\ref{cor:boundary}.
+Corollary~\ref{cor:bw} follows by a similar argument, and
+Corollary~\ref{cor:fillings} is a short observation combining
+Corollary~\ref{cor:boundary} with known results on Stein fillings.
+
+After getting the proof of Theorem~\ref{thm:main} in early September,
+I kept working with AI to see whether I could prove that every positive
+cooriented contact structure on a closed oriented Seifert fibered
+three-manifold has support genus at most one. I didn't succeed, and
+eventually I lost interest in pursuing the question. By then I had
+accumulated hundreds of pages of AI-generated mathematics, much of it
+going well beyond what appears here. I realized I was never going to
+read through all of it carefully enough to turn it into a paper. So I
+chose one proof that I found particularly beautiful, polished the
+argument, and tried to present it as clearly as I could.
+
+A final remark. The thing I found more satisfying was trying to create 3D animations for the objects appearing in this article. I think AI could be actually very helpful in this direction and in visualization of mathematical objects in general.
+
+\medskip
+\noindent\textbf{Acknowledgments.}
+This research was funded in whole or in part by the Austrian Science Fund
+(FWF) [\href{https://doi.org/10.55776/PAT7436924}{10.55776/PAT7436924}]. For open access purposes, the author has applied a CC BY public copyright license to any author accepted manuscript version arising from this submission.
+
+I also thank OpenAI for providing access to ChatGPT through the
+\emph{ChatGPT for Academic Researchers} program.

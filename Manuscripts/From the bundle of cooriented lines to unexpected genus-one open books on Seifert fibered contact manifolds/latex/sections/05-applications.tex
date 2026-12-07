@@ -1,0 +1,103 @@
+\section{Proofs of the corollaries}\label{sec:applications}
+
+We use Massot's conventions for the normalized Seifert invariants
+and the rational Euler number \cite[Section~1.3]{Mas08}. If a Seifert
+fibration $p:Y\to\Sigma_g$ has normalized invariants
+$(g,b;(\alpha_1,\beta_1),\ldots,(\alpha_s,\beta_s))$, where $b$ is
+the integer term and $(\alpha_i,\beta_i)$ is the pair associated
+with the $i$th exceptional fiber, then its rational Euler number is
+\[
+e=-b-\sum_{i=1}^s\frac{\beta_i}{\alpha_i}.
+\]
+For a circle bundle this reduces to the ordinary Euler number $e=-b$.
+
+The proofs of Corollaries~\ref{cor:boundary} and~\ref{cor:bw} use the
+following observation.
+
+\begin{lemma}\label{lem:transverse-twisting}
+Let $p:Y\to\Sigma_g$ be a Seifert fibration of a closed oriented
+three-manifold over a closed oriented surface of genus $g\geq1$, and
+suppose that its rational Euler number is negative. If a positive
+cooriented contact structure $\xi$ on $Y$ is isotopic to one
+transverse to the fibers of $p$, then its maximal twisting number
+relative to $p$ is $t(\xi)=-1$.
+\end{lemma}
+
+\begin{proof}
+Transversality gives $t(\xi)<0$ \cite[Proposition~4.5]{Mas08}.
+Suppose that $t(\xi)=-m$ with $m>1$. As in the case $m=1$ recalled in
+Section~\ref{sec:seifert-contact}, Massot's normal form uses a
+nowhere-zero one-form $\lambda$ on the surface $R$ obtained by
+removing the interiors of the disks $D_0,\ldots,D_s$ from $\Sigma_g$.
+Extend $\lambda$ over these disks with isolated zeros. The total
+index of its zeros in $D_i$ is the index of $\lambda$ around
+$\partial D_i$. By \cite[Theorem~E]{Mas08}, this index is $mb$ for
+$D_0$ and $\lceil m\beta_i/\alpha_i\rceil$ for $D_i$, $1\leq i\leq s$.
+Since $\lambda$ has no zeros on $R$, the Poincar\'e--Hopf theorem
+on $\Sigma_g$ gives
+\[
+2-2g
+= mb+\sum_{i=1}^s\left\lceil\frac{m\beta_i}{\alpha_i}\right\rceil
+\geq -me > 0,
+\]
+as in \cite[Section~5.3]{Mas08}. This contradicts $g\geq1$.
+Hence $t(\xi)=-1$.
+\end{proof}
+
+\subsection{Powers of a boundary twist}\label{sec:boundary-application}
+\begin{proof}[Proof of Corollary~\ref{cor:boundary}]
+Ozbagci's construction \cite{Ozb07} realizes the abstract open book
+$(P_{g,1},\tau_\partial^n)$, for $g,n\geq1$, on a Seifert
+fibered manifold over $\Sigma_g$. Identify $P_{g,1}$ with
+$\Sigma_g\setminus\operatorname{int}D$ for a disk $D$ in the base.
+On the boundary of $P_{g,1}\times S^1$, write $c$ for a copy of
+$\partial D$ oriented as the boundary of $D$, and $f$ for a
+positively oriented circle fiber. The construction attaches a
+solid torus whose meridian represents $n[c]+[f]$ on the boundary
+of the product and gives a representative of
+$\xi_{g,n}$ positively transverse to the fibers.
+
+For $n=1$ the gluing gives a circle bundle with integer term $b=1$.
+For $n>1$ it gives one exceptional fiber with pair $(n,1)$ and
+integer term $b=0$. Thus the rational Euler number is $e=-1/n$ in
+both cases. Lemma~\ref{lem:transverse-twisting} gives $t(\xi_{g,n})=-1$, so
+Theorem~\ref{thm:main} gives $\sg(\xi_{g,n})\leq1$.
+
+For the lower bound, write $\tau_\partial^n$ as a product of $n$
+positive boundary twists. The curve of any one of these twists
+bounds a genus-$g$ subsurface with one boundary component.
+Wand's obstruction \cite[Corollary~7.6]{Wan12} therefore rules out
+a planar open book supporting $\xi_{g,n}$. Hence
+$\sg(\xi_{g,n})=1$.
+\end{proof}
+
+\begin{remark}\label{rem:identity-monodromy}
+For $n=0$ there is a planar open book supporting $\xi_{g,0}$.
+Indeed, the abstract open books $(P_{g,1},\mathrm{id})$ and
+$(P_{0,2g+1},\mathrm{id})$ are both obtained from
+$(D^2,\mathrm{id})$ by attaching $2g$ one-handles to the page
+and extending the monodromy by the identity. Each attachment takes
+the contact connected sum with the standard tight contact structure
+on $S^1\times S^2$ \cite[proof of Lemma~5.14]{Etn06}. The two open books
+therefore support contactomorphic contact structures, and the
+second has planar pages.
+\end{remark}
+
+\subsection{Boothby--Wang contact structures}\label{sec:bw-application}
+\begin{proof}[Proof of Corollary~\ref{cor:bw}]
+Let $p:Y\to\Sigma_g$ be the circle bundle of Euler number $-d$,
+where $g,d\geq1$, and let $\xi$ be its Boothby--Wang contact
+structure. Etg\"u and Ozbagci \cite{EtO06} realize the abstract open book
+$(P_{g,d},\tau_{\delta_1}\cdots\tau_{\delta_d})$ on $Y$, with
+$d$ distinct fibers of $p$ as its binding. This open book supports
+$\xi$ \cite[Section~1]{GGP20}. For $d=1$ this is precisely the open
+book of Corollary~\ref{cor:boundary} with $n=1$.
+
+The connection form defining $\xi$ is positive on the
+oriented fibers, so $\xi$ is transverse to them. Since $-d<0$,
+Lemma~\ref{lem:transverse-twisting} gives $t(\xi)=-1$.
+There are no exceptional fibers, so Theorem~\ref{thm:main} gives
+$\sg(\xi)\leq1$. Ghiggini--Golla--Plamenevskaya
+\cite[Corollary~1.8]{GGP20} prove that this contact structure
+is nonplanar for $g\geq1$. Thus $\sg(\xi)=1$.
+\end{proof}

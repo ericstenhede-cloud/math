@@ -1,0 +1,150 @@
+\section{Proof of the main theorem}\label{sec:main-proof}
+
+Let $p:Y\to\Sigma_g$ and $\xi$ satisfy the hypotheses of
+Theorem~\ref{thm:main}, and let $\pi:V\to\Sigma_g$ be the bundle of
+cooriented lines with its canonical contact structure $\xiCan$.
+Proposition~\ref{prop:cotangent-open-book} gives a genus-one open book
+on $V$ supporting $\xiCan$ with a Legendrian fiber on one of its pages.
+To exploit this construction, we first identify the complement of a solid
+torus in $Y$ with the exterior of a Legendrian fiber in $V$. We then
+determine what happens when we glue the solid torus back.
+
+\subsection{Identifying the exterior}
+Choose the isotopic representative $\xi'$ and the trivialization
+$\Psi:R\times S^1\to p^{-1}(R)$ given by Massot's normal form
+(Proposition~\ref{prop:massot-normal-form}). By Gray's stability
+theorem, a genus-one open book on $Y$ supporting $\xi'$ gives one
+supporting $\xi$.
+
+\begin{lemma}[Identification of the exterior]\label{lem:cotangent-exterior}
+There is a disk $D\subset\Sigma_g$, which contains the exceptional point if such a point exists, such that $U=p^{-1}(D)$ is a solid torus and
+$\xi'|_U$ is tight. The solid torus $\pi^{-1}(D)$ is a standard
+Legendrian neighborhood $N(K)$ of a fiber $K$ of $\pi$, and there
+is a contactomorphism
+\[
+ (Y\setminus\operatorname{int}U,\xi')
+ \cong
+ (V\setminus\operatorname{int}N(K),\xiCan).
+\]
+This contactomorphism extends over a collar of $\partial U$ inside $U$,
+taking it to a collar of $\partial N(K)$ inside $N(K)$.
+\end{lemma}
+
+\begin{proof}
+If there is one exceptional fiber, join the disks $D_0$ and $D_1$
+of Section~\ref{sec:seifert-contact} by an embedded arc in $R$ and
+take a disk neighborhood $D$ of their union with the arc.
+If there are no exceptional fibers, take a slightly larger disk $D$
+around $D_0$. In either case the complement of $\operatorname{int}D$
+and a two-sided collar of $\partial D$ lie in $R$. Since $D$
+contains at most one exceptional point, $U=p^{-1}(D)$ is a solid
+torus. As observed in Section~\ref{sec:seifert-contact}, $\xi'$ is
+tight, so its restriction to $U$ is tight as well.
+
+We spell out the degree-one case of the fiberwise covering in
+Massot's proof of Proposition~5.5 \cite{Mas08}.
+Let $\lambda$ and $J$ be as in Proposition~\ref{prop:massot-normal-form}.
+For each $x\in R$, the covectors $\lambda_x$ and $\lambda_x\circ J_x$
+form a basis of $T_x^*R$. Thus every positive ray in $T_x^*R$
+contains exactly one covector of the form
+\[
+\beta_{x,\vartheta}
+=\cos\vartheta\,\lambda_x+\sin\vartheta\,\lambda_x\circ J_x,
+\qquad \vartheta\in S^1.
+\]
+It follows that each cooriented line in $T_xR$ occurs exactly once
+as the kernel of $\beta_{x,\vartheta}$, with the coorientation
+induced by this covector. This gives a
+fiber-preserving diffeomorphism
+\[
+ \Phi:R\times S^1\longrightarrow\pi^{-1}(R),\qquad
+ (x,\vartheta)\longmapsto (x,\ker\beta_{x,\vartheta}).
+\]
+By the definition of $\xiCan$, a vector belongs to $\Phi^*\xiCan$
+exactly when its projection to $T_xR$ lies in $\ker\beta_{x,\vartheta}$.
+This is precisely the plane $\Psi^*\xi'$ in Massot's normal form,
+with the same coorientation. Thus $\Phi\circ\Psi^{-1}$ identifies
+the exteriors of $p^{-1}(D)$ and $\pi^{-1}(D)$ and extends across
+their boundaries, since the collar of $\partial D$ lies in $R$.
+
+To identify $\pi^{-1}(D)$, choose oriented coordinates $(x,y)$ on
+an open neighborhood of $D$ in $\Sigma_g$ such that $D$ is given
+by $x^2+y^2\leq\delta^2$ for some $\delta>0$. Let $q\in D$ be
+the point with coordinates $(0,0)$. Over this neighborhood, use
+the fiber coordinate $\vartheta$ for which a cooriented line at
+$(x,y)$ is the kernel of $\cos\vartheta\,dx-\sin\vartheta\,dy$,
+with the coorientation induced by this covector. By the definition
+of $\xiCan$, the same expression defines the canonical contact
+structure in the coordinates $(x,y,\vartheta)$.
+
+Now set
+\[
+z=x\cos\vartheta-y\sin\vartheta,\qquad
+u=-x\sin\vartheta-y\cos\vartheta.
+\]
+Then $dz-u\,d\vartheta=\cos\vartheta\,dx-\sin\vartheta\,dy$ and
+$u^2+z^2=x^2+y^2$. Thus, in the coordinates $(\vartheta,u,z)$,
+$\pi^{-1}(D)$ is the standard Legendrian neighborhood
+$\{u^2+z^2\leq\delta^2\}$ of Section~\ref{sec:contact-surgery},
+with core $K=\pi^{-1}(q)=\{u=z=0\}$.
+\end{proof}
+
+
+\subsection{Identifying the contact surgery}
+\begin{lemma}[Identification of the contact surgery]\label{lem:cotangent-surgery}
+Let $U$ and $K$ be as in Lemma~\ref{lem:cotangent-exterior}, and let
+\[
+ F:(Y\setminus\operatorname{int}U,\xi')
+ \longrightarrow (V\setminus\operatorname{int}N(K),\xiCan)
+\]
+be the contactomorphism constructed there. Write
+$\varphi=F|_{\partial U}:\partial U\to\partial N(K)$ for its
+boundary restriction. Then $(Y,\xi')$ is
+contactomorphic either to $(V,\xiCan)$ or to the result of contact
+$r$-surgery on $K$ for some $r\in\mathbb Q\setminus\{0\}$. In the
+surgery case, the attaching map is $\varphi$ and the chosen tight
+extension is $\xi'|_U$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:cotangent-exterior}, gluing the tight solid torus
+$(U,\xi'|_U)$ to the exterior of $K$ along $\varphi$ recovers
+$(Y,\xi')$, and the contact structures agree on the boundary collars.
+Write $a\mu+b\lambda_K$ for the image of the meridian of $U$ under
+$\varphi$. Tightness rules out $a=0$, since the contact longitude
+would then bound a meridional disk in $U$ with twisting zero, as
+observed in part~(1) of the remark following the surgery construction
+in \cite[Section~3]{DG01}. If $b=0$, the meridians agree up to sign,
+so uniqueness of the tight extension with this boundary condition
+\cite[Proposition~3]{DG01} gives $(Y,\xi')\cong(V,\xiCan)$.
+Otherwise, Definition~\ref{def:contact-surgery} identifies the gluing
+as contact $a/b$-surgery on $K$, with $a/b\neq0$ and tight extension
+$\xi'|_U$.
+\end{proof}
+
+\subsection{Piecing everything together}\label{sec:conclusion-main-proof}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Choose a genus-one open book $\mathcal{O}$ on $V$ supporting
+$\xiCan$ as in Proposition~\ref{prop:cotangent-open-book}. Since
+diffeomorphisms of the base lift to contactomorphisms of $V$, we may
+choose $\mathcal{O}$ so that the fiber $K$ of
+Lemma~\ref{lem:cotangent-exterior} lies in the interior of one of its pages.
+If $(Y,\xi')$ is contactomorphic to $(V,\xiCan)$, transporting
+$\mathcal{O}$ gives the desired open book. Otherwise,
+Lemma~\ref{lem:cotangent-surgery} expresses $(Y,\xi')$ as the result
+of a nonzero rational contact surgery on $K$.
+
+The Ding--Geiges replacement and transformation lemmas
+(Lemmas~\ref{lem:dg-replacement} and~\ref{lem:dg-transformation})
+replace this contact surgery by contact $\pm1$-surgeries on a Legendrian link obtained from $K$ by
+successive Legendrian push-offs and stabilizations.
+Proposition~\ref{lem:rational-placement} places the components of this Legendrian link on
+pairwise distinct pages of an open book $\mathcal{O}'$ still supporting
+$\xiCan$. It is obtained from $\mathcal{O}$ up to isotopy by trivial positive
+stabilizations, so its pages still have genus one.
+
+Applying Proposition~\ref{prop:contact-surgery-monodromy} successively
+to the components of this Legendrian link gives a genus-one open book on $Y$ supporting $\xi'$.
+By Gray's stability theorem, $\xi$ also admits such an open book.
+Thus $\sg(\xi)\leq1$.
+\end{proof}

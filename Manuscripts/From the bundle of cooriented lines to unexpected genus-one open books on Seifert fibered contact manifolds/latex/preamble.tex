@@ -1,0 +1,33 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,
+  citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+% Keep the affiliation with the references.
+\renewcommand{\bibliofont}{\footnotesize\linespread{0.90}\selectfont}
+
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{A}
+\newtheorem{maincorollary}{Corollary}
+\renewcommand{\themaincorollary}{\Alph{maincorollary}}
+\setcounter{maincorollary}{1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\DeclareMathOperator{\sg}{sg}
+\newcommand{\xiCan}{\xi_{\mathrm{can}}}
+
+\newcommand*{\companionlink}[1]{%
+  \href{https://github.com/ericstenhede-cloud/math/tree/main/Manuscripts/From\%20the\%20bundle\%20of\%20cooriented\%20lines\%20to\%20unexpected\%20genus-one\%20open\%20books\%20on\%20Seifert\%20fibered\%20contact\%20manifolds}{#1}}

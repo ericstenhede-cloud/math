@@ -1,0 +1,360 @@
+\section{Preliminaries and conventions}\label{sec:preliminaries}
+
+All manifolds are smooth. The ambient three-manifolds and the base
+surfaces are connected and oriented. We use Legendrian knots without
+a chosen orientation.
+
+\subsection{Contact structures and open books}
+We consider only positive cooriented contact structures.
+Thus, on a three-manifold $Y$, we write $\xi=\ker\alpha$,
+where the \emph{contact form} $\alpha$ satisfies $\alpha\wedge d\alpha>0$
+and specifies the coorientation. Its \emph{Reeb vector field} $R_\alpha$
+is determined by $\alpha(R_\alpha)=1$ and $d\alpha(R_\alpha,\cdot)=0$.
+Its flow preserves $\alpha$.
+A \emph{contactomorphism} is a diffeomorphism preserving the contact
+structures and their coorientations. Such a diffeomorphism
+automatically preserves the orientations of the underlying
+three-manifolds, since we only consider positive contact structures.
+A \emph{contact isotopy} of $(Y,\xi)$ is a smooth family of
+contactomorphisms $\phi_t:(Y,\xi)\to(Y,\xi)$, $t\in[0,1]$,
+with $\phi_0=\mathrm{id}_Y$.
+Contact structures are \emph{isotopic} if joined by a smooth family
+of contact structures; on a closed manifold, Gray's stability
+theorem \cite{Gra59} ensures that such a family is induced by
+an ambient isotopy.
+
+An \emph{open book} $\mathcal{O}=(B,\theta)$ on a closed oriented
+three-manifold $Y$ consists of
+a nonempty oriented link $B$, the \emph{binding}, and a fibration
+$\theta:Y\setminus B\to S^1$. We also require that the closures of its fibers, called
+\emph{pages}, are oriented Seifert surfaces for $B$.
+The genus $g(\mathcal{O})$ of the open book is the genus of a page; an open book of
+genus zero is called \emph{planar}.
+
+An \emph{abstract open book} is a pair $(P,\varphi)$, where $P$
+is a compact connected oriented surface with nonempty boundary and
+$\varphi:P\to P$ is an orientation-preserving diffeomorphism equal
+to the identity near $\partial P$, called the \emph{monodromy}.
+We write $P_{h,r}$ for a page of genus $h$ with $r$ boundary components.
+An open book determines such a pair by choosing a page and a return
+map. Conversely, an abstract open book determines a three-manifold
+with an open book, up to diffeomorphism; see \cite[Section~2]{Etn06}
+for an extended introduction to these objects and the precise relation between these constructions.
+
+Following Giroux \cite{Gir02}, an open book
+\emph{supports} a contact structure $\xi$ if $\xi$ admits a
+contact form $\alpha$ that is positive on the binding and
+whose exterior derivative is positive on the interiors of
+the pages. Such a form will be called
+\emph{compatible} with the open book. Equivalently, a contact form
+is compatible with an open book if its Reeb vector field is
+positively tangent to the binding and positively transverse to
+the interiors of the pages.
+
+Given a page of an open book on $Y$, plumbing it with a positive
+Hopf band along a properly embedded arc produces a page of a
+new open book on the same manifold $Y$. Stallings proved this for
+fibered links in $S^3$ \cite[Theorem~1]{Sta78}. Giroux states it for
+open books on an arbitrary closed oriented three-manifold
+\cite{Gir02}. The resulting open book is called a
+\emph{positive stabilization} of the original open book.
+In the abstract description, choose a properly embedded arc
+in $P$ and attach a one-handle at its endpoints. Extend
+$\varphi$ by the identity over the handle and compose it
+with a positive Dehn twist about the curve formed by the
+arc and the handle core \cite[Definition~2.19]{Etn06}.
+
+\begin{theorem}[Giroux's correspondence
+{\cite{Gir02}}]
+\label{thm:giroux-correspondence}
+Let $Y$ be a closed connected oriented three-manifold. Every open book on $Y$ supports
+a unique positive cooriented contact structure up to isotopy, and every positive
+cooriented contact structure on $Y$ is supported by an open book.
+Two open books on $Y$ support isotopic contact structures if and
+only if they are related by isotopies, positive stabilizations,
+and positive destabilizations.
+\end{theorem}
+
+Thurston and Winkelnkemper \cite{TW75} showed that every open book on
+a closed oriented three-manifold supports a positive contact structure.
+Breen, Honda, and Huang \cite{BHH23} proved the Giroux correspondence
+in arbitrary dimensions. For a three-dimensional proof of the
+stabilization statement, see Licata, Scharitzer, and V\'ertesi
+\cite{LSV26}.
+
+\subsection{Legendrian knots, framings, and contact surgery}
+\label{sec:framings}\label{sec:contact-surgery}
+A knot $L$ in a contact three-manifold $(Y,\xi)$ is \emph{Legendrian}
+if $T_xL\subset\xi_x$ at every $x\in L$.
+A \emph{Legendrian isotopy} is a smooth isotopy $L_t$, $t\in[0,1]$,
+through Legendrian knots. Every Legendrian isotopy is induced by
+an ambient contact isotopy: there is a contact isotopy $\phi_t$
+of $(Y,\xi)$ such that $\phi_t(L_0)=L_t$ for every $t\in[0,1]$;
+see \cite[Theorem~2.6.2]{Gei08} for a proof.
+
+The \emph{contact framing} of a Legendrian knot $L$ is represented by a vector field along
+$L$ tangent to $\xi$ and transverse to $L$.
+A \emph{standard Legendrian neighborhood} $N(L)$ is a neighborhood
+contactomorphic to
+\[
+ \{u^2+z^2\leq\delta^2\}
+ \subset\bigl(S^1\times\mathbb R^2,\ker(dz-u\,d\vartheta)\bigr),
+ \qquad \delta>0,
+\]
+with $L$ corresponding to $\{u=z=0\}$. Every Legendrian knot admits
+such a neighborhood \cite[Section~3]{DG01}.
+
+A \emph{Legendrian push-off} of $L$ is any Legendrian knot represented in
+such a model by $\{u=0,z=c\}$ for small $c\neq0$; equivalently, a Legendrian push-off can be obtained by moving $L$ along the flow
+of a Reeb vector field for a sufficiently small nonzero time.
+A \emph{Legendrian stabilization} replaces a short arc of $L$ by
+one whose projection to the $(\vartheta,z)$-plane has an additional
+zigzag with two cusps. Up to Legendrian isotopy, there are two local choices for this modification; see
+\cite[Section~2.7 and Figure~19]{Etn05} for details.
+
+If a knot lies on an oriented surface, its \emph{surface framing} is represented
+by a vector field tangent to the surface and transverse to the knot;
+for a page, this is called the \emph{page framing}.
+The twisting of a Legendrian knot relative to a reference framing is
+the integer measuring the rotation of its contact framing relative
+to that framing. A contact structure is \emph{overtwisted} if it
+contains an embedded disk with Legendrian boundary whose contact
+framing agrees with its disk framing; otherwise it is \emph{tight}.
+
+For a Legendrian knot in $(Y,\xi)$ lying in the interior of a page
+of an open book supporting $\xi$, the page framing agrees with the
+contact framing
+\cite[Lemma~7]{Ozb06}.
+
+We are now ready to define contact surgery.
+
+\begin{definition}[Contact surgery {\cite[Section~3]{DG01}}]
+\label{def:contact-surgery}
+Let $L\subset(Y,\xi)$ be a Legendrian knot, and let $N(L)$ be a
+standard Legendrian neighborhood. Write $(\mu,\lambda_L)$ for the
+positive basis of $H_1(\partial N(L);\mathbb Z)$ given by the
+meridian and contact longitude, defined up to simultaneous change of sign.
+Here the contact longitude is represented by a Legendrian push-off
+of $L$ lying on $\partial N(L)$.
+
+Let $r=a/b\in\mathbb Q\setminus\{0\}$ be in lowest terms.
+Choose a solid torus $W$ and an orientation-preserving diffeomorphism
+$\varphi:\partial W\to\partial N(L)$ sending a meridian of $W$
+to $a\mu+b\lambda_L$, where both boundary tori are oriented as
+boundaries of their respective solid tori. Choose a collar $C_W$ of
+$\partial W$ inside $W$ and a collar $C_L$ of $\partial N(L)$ inside
+$N(L)$, and extend $\varphi$ to a diffeomorphism
+$\widehat\varphi:C_W\to C_L$.
+
+A \emph{contact $r$-surgery} on $L$ consists of choosing a tight
+contact structure $\eta$ on $W$ satisfying
+\[
+ \eta|_{C_W}=\widehat\varphi^*(\xi|_{C_L}),
+\]
+and gluing $(W,\eta)$ to $(Y\setminus\operatorname{int}N(L),\xi)$
+along $\varphi$. The choice of tight extension $\eta$ is part of
+the surgery data.
+\end{definition}
+
+For $r=\pm1/n$, with $n\geq1$ an integer, the resulting contact manifold is
+determined up to contactomorphism by $(Y,\xi)$, $L$, and $r$
+\cite[Proposition~7]{DG01}. In this case the tight extension with the
+prescribed boundary data is unique up to isotopy relative to the
+boundary. See Honda \cite[Proposition~4.3]{Hon00a} and the extension
+to both signs of the slope in Ding--Geiges \cite[Proposition~3]{DG01}.
+
+We recall two results of Ding--Geiges \cite{DG01,DG04},
+using the explicit surgery description of
+Ding--Geiges--Stipsicz \cite{DGS04} and following the
+exposition in \cite{EKO23}.
+
+\begin{lemma}[Replacement lemma, Ding--Geiges
+{\cite[Proposition~9]{DG01}}]\label{lem:dg-replacement}
+Let $L\subset(Y,\xi)$ be a Legendrian knot, $n\geq1$ an integer,
+and $\varepsilon\in\{-1,+1\}$. Contact $\varepsilon/n$-surgery on $L$
+can be replaced by contact $\varepsilon$-surgeries on $n$
+Legendrian push-offs of $L$.
+\end{lemma}
+
+\begin{lemma}[Transformation lemma, Ding--Geiges
+	{\cite{DG04}}]
+\label{lem:dg-transformation}
+Let $L\subset(Y,\xi)$ be a Legendrian knot, and fix a contact
+$r$-surgery on $L$, with $r\in\mathbb Q\setminus\{0\}$ and a specified
+tight extension.
+\begin{enumerate}
+\item If $r<0$, the contact surgery can be replaced by contact $-1$-surgeries
+on a Legendrian link $L_1,\ldots,L_m$. The first component is
+obtained from a push-off of $L$ by Legendrian stabilizations, and each
+subsequent component from a push-off of its predecessor by further
+Legendrian stabilizations. Zero stabilizations are allowed.
+\item If $r>0$, choose an integer $k>1/r$. The surgery can be replaced
+by contact $1/k$-surgery on $L$ and contact $r'$-surgery on a
+Legendrian push-off of $L$, where
+\[
+ r'=\frac{r}{1-kr}<0.
+\]
+\end{enumerate}
+\end{lemma}
+
+Together, these lemmas replace any specified nonzero rational contact
+surgery by contact $\pm1$-surgeries on a link obtained by successive
+Legendrian push-offs and stabilizations. This is the only
+feature of these results used in the proof of Theorem~\ref{thm:main}.
+
+We use the following contact surgery--monodromy correspondence, due
+to Gay for contact $-1$ surgery \cite{Gay02} and given for both signs
+by Etnyre \cite[Theorem~5.7]{Etn06}.
+
+\begin{proposition}[Gay \cite{Gay02}, Etnyre \cite{Etn06}]
+	\label{prop:contact-surgery-monodromy}
+	Let $\mathcal{O}$ be an open book on $Y$ supporting $\xi$, and
+	let $L$ be a Legendrian knot in the interior of one of its pages.
+	Identify this page with a surface $P$, and let $(P,\varphi)$ be the
+	corresponding abstract open book. Write $\tau_L$ for the positive Dehn twist about the curve corresponding to $L$ in $P$.
+	
+	For $\varepsilon\in\{-1,+1\}$, the contact manifold obtained by
+	contact $\varepsilon$-surgery on $L$ admits an open book supporting
+	its contact structure and corresponding to the abstract open book
+	\[
+	(P,\varphi\circ\tau_L^{-\varepsilon}).
+	\]
+	In particular, the topology of the page is unchanged.
+\end{proposition}
+
+For contact $\pm1$-surgeries on a Legendrian link whose components
+lie on distinct pages, apply the proposition successively.
+Each surgery contributes a Dehn twist of the opposite sign,
+and the topology of the page remains unchanged throughout.
+
+\subsection{Convex Morse functions and open books}\label{sec:convex-morse}
+Let $M$ be a manifold of arbitrary dimension. A smooth vector field $Z$ on $M$
+is a \emph{pseudo-gradient} of a Morse function $F:M\to\mathbb R$ if there
+exist a Riemannian metric on $M$ and a smooth function
+$\rho:M\to(0,\infty)$ such that
+\[
+ dF(Z)\geq\rho\,\lVert dF\rVert^2
+\]
+everywhere on $M$, where the norm on covectors is induced by the
+metric. Such a vector field has nondegenerate zeros
+precisely at the critical points of $F$ and satisfies $dF(Z)>0$ elsewhere
+\cite[Part~I, Proposition~4.2]{Gir91}.
+
+Let $(Y,\xi)$ be a contact three-manifold.
+A \emph{contact vector field} is a vector field $Z$ whose local flow
+preserves $\xi$. Following Massot \cite{Mas12}, a pair $(F,Z)$,
+where $F$ is a Morse function on $Y$ and $Z$ is a contact vector
+field that is a pseudo-gradient of $F$, is called a
+\emph{$\xi$-convex Morse function}. It is \emph{ordered} if
+$F(u)<F(v)$ for any critical points $u,v$
+such that the index of $u$ is less than the index of $v$.
+
+For such a pair, the \emph{characteristic surface} of $Z$ is
+\[
+ C_Z=\{y\in Y:Z_y\in\xi_y\}.
+\]
+It is a smooth surface invariant under the flow of $Z$
+\cite[Part~I, Proposition~2.5 and Exemple~2.6]{Gir91}.
+
+The following construction is due to Giroux; see
+\cite[Part~III]{Gir91} for the contact handle description.
+We use the formulation in \cite[Proposition~1]{Mas12}.
+
+\begin{proposition}[Giroux \cite{Gir91}]\label{prop:giroux-convex-open-book}
+Let $(Y,\xi)$ be a closed cooriented contact three-manifold and let
+$(F,Z)$ be an ordered $\xi$-convex Morse function. Choose a regular
+value $a$ above all critical values of indices zero and one, and below
+all critical values of indices two and three. Then
+\[
+ B=C_Z\cap F^{-1}(a)
+\]
+is the binding of an open book whose pages include the closures of
+$C_Z\cap\{F>a\}$ and $C_Z\cap\{F<a\}$. After a possible perturbation
+of the open book supported in an arbitrarily small neighborhood of
+the binding, it supports $\xi$.
+\end{proposition}
+
+\subsection{Contact structures on Seifert fibered manifolds}
+\label{sec:seifert-contact}
+A \emph{Seifert fibration} is a decomposition of a three-manifold $Y$
+into circles, called \emph{fibers}. Each fiber has a solid torus
+neighborhood with the following local model: start with
+$D^2\times S^1$, decomposed into the circles $\{z\}\times S^1$,
+and take the quotient by a finite cyclic group acting by rotations
+on each factor and freely on the product.
+
+A fiber is \emph{regular} if it has a neighborhood diffeomorphic
+to $D^2\times S^1$ with the fibers corresponding to the circles
+$\{z\}\times S^1$. Otherwise, it is \emph{exceptional}.
+Collapsing each fiber to a point gives a surface $\Sigma$, called
+the \emph{base surface}, and a quotient map $p:Y\to\Sigma$.
+The images of the exceptional fibers are distinguished points
+of $\Sigma$.
+
+We now consider a Seifert fibration $p:Y\to\Sigma_g$, where $Y$
+is closed and $\Sigma_g$ is a closed oriented surface of genus
+$g\geq1$. Let $\xi$ be a contact structure on $Y$, and choose
+a regular fiber $K$. A product neighborhood of $K$
+compatible with $p$ determines its \emph{fiber framing}. For a Legendrian knot
+$L\subset(Y,\xi)$ and a smooth isotopy $\psi$ taking $K$ to $L$,
+let $t(L,\psi)$ be the twisting of the contact framing of $L$
+relative to the transported fiber framing. Following Massot
+\cite[Introduction]{Mas08}, we use the full \emph{maximal twisting number}
+\[
+ t(\xi)=\sup_{L,\psi}t(L,\psi),
+\]
+where $L$ ranges over Legendrian knots smoothly isotopic to $K$
+and $\psi$ ranges over smooth isotopies taking $K$ to $L$.
+We do not truncate this supremum at zero.
+
+To state the normal form we use below, let $s$ be the number of
+exceptional fibers of $p$. Orient the fibers so that the base
+orientation followed by the fiber orientation agrees with that of $Y$.
+Choose disjoint disks $D_0,D_1,\ldots,D_s$ in the base: $D_0$ contains
+no exceptional point, and each $D_i$, $i\geq1$, contains exactly one,
+accounting for all exceptional fibers. Set
+\[
+ R=\Sigma_g\setminus\bigcup_{i=0}^s\operatorname{int}(D_i),
+ \qquad S^1=\mathbb R/2\pi\mathbb Z.
+\]
+Write $\vartheta$ for the circle coordinate on $S^1$.
+
+\begin{proposition}[Massot's normal form, twisting-$-1$ case
+	{\cite[Section~5.2 and Proposition~5.5]{Mas08}}]
+	\label{prop:massot-normal-form}
+	Let $p:Y\to\Sigma_g$ be a Seifert fibration of a closed oriented
+	three-manifold over a closed oriented surface of genus $g\geq1$.
+	Let $\xi$ be a positive cooriented contact structure on $Y$
+	with maximal twisting number $t(\xi)=-1$ relative to $p$.
+	Choose the disks $D_0,\ldots,D_s$ and the surface $R$ as above.
+	
+	Then there exist a contact structure $\xi'$ on $Y$ isotopic to $\xi$,
+	an orientation-preserving, fiber-preserving diffeomorphism
+	\[
+	\Psi:R\times S^1\longrightarrow p^{-1}(R)
+	\]
+	covering the identity on $R$, a nowhere-zero one-form $\lambda$
+	on $R$, and a complex structure $J$ on $R$ inducing the orientation
+	of the base, such that
+	\[
+	\Psi^*\bigl(\xi'|_{p^{-1}(R)}\bigr)
+	=
+	\ker\bigl(\cos\vartheta\,\lambda
+	+\sin\vartheta\,\lambda\circ J\bigr).
+	\]
+	Here the one-forms on the right are pulled back from $R$ by
+	the projection $R\times S^1\to R$, and
+	$(\lambda\circ J)(v)=\lambda(Jv)$.
+	The displayed form induces the coorientation of the pulled-back
+	contact structure, and the equality holds on all of $R\times S^1$,
+	including its boundary.
+\end{proposition}
+
+For later use, we retain the restrictions
+$\xi'|_{p^{-1}(D_i)}$ to the removed solid tori, together with
+their original gluing maps. These restrictions are tight.
+Indeed, overtwisted contact structures have infinite maximal
+twisting number \cite[Lemma~4.7]{Mas08}, so $\xi$ is tight.
+Its isotopic representative $\xi'$ and the restrictions of
+$\xi'$ to these solid tori are therefore tight as well.
+

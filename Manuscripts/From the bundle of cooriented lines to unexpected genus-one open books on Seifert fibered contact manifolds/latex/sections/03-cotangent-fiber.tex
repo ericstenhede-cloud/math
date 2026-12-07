@@ -1,0 +1,309 @@
+\section{Two constructions used in the proof}\label{sec:constructions}
+
+In this section, we recall two constructions used in the proof of
+Theorem~\ref{thm:main}. First, we describe Massot's construction of a genus-one open book
+supporting the canonical contact structure on the bundle of
+cooriented lines of a closed oriented surface of positive genus.
+We revisit his argument to highlight a detail needed later:
+one Legendrian fiber lies in the interior of a page of this open book.
+
+Second, starting from a Legendrian knot in the interior of a page of
+an open book supporting a given contact structure, we consider links
+obtained by iterated Legendrian push-offs and stabilizations, where
+each operation may be applied to any component already constructed.
+Following the arguments of Onaran and Ozbagci, we explain how to place their components on pairwise distinct pages
+of an open book supporting the same contact structure, obtained by
+positive stabilizations that preserve the genus of the pages.
+
+\subsection{A genus-one open book}
+\label{sec:cotangent}\label{sec:source}
+In \cite[Section~2]{Mas12}, Massot
+obtains a genus-one open book supporting the canonical contact structure on the
+bundle of cooriented lines of a closed oriented surface of genus
+$g\geq1$. His argument begins by adapting Giroux's construction of a convex
+Morse function on the bundle of non-cooriented hyperplanes,
+starting from a Morse function on the base
+\cite[Part~I, Exemple~4.8]{Gir91}.
+He then shows that, in his setting, we can choose a Morse function on the base so that
+the resulting open book has genus one. We use the configuration of
+curves described by Dehornoy--Ozbagci \cite{DO24} to choose our
+Morse function. The resulting open book has fewer binding components,
+which makes the page easier to draw in Section~\ref{sec:genus-two-example}.
+
+Fix $g\geq1$. The \emph{bundle of
+cooriented lines} of $\Sigma_g$ is the circle bundle $\pi:V\to\Sigma_g$ whose fiber
+over $x$ consists of the one-dimensional vector subspaces
+$\ell\subset T_x\Sigma_g$, each equipped with a coorientation, that
+is, an orientation of $T_x\Sigma_g/\ell$.
+The \emph{canonical contact structure} on $V$ is
+\[
+ (\xiCan)_{(x,\ell)}=(d\pi_{(x,\ell)})^{-1}(\ell),
+\]
+with the coorientation induced by that of $\ell$. Every fiber of
+$\pi$ is Legendrian, since its tangent vectors lie in $\ker d\pi$.
+
+A diffeomorphism $\psi$ of the base naturally lifts to
+a bundle diffeomorphism $(x,\ell)\mapsto(\psi(x),d\psi_x(\ell))$. This lift preserves $\xiCan$. The flow of a vector
+field $X$ therefore naturally lifts to a contact flow on $V$; we denote its
+infinitesimal generator by $\widehat X$. The other preliminaries for this section can be found in Section~\ref{sec:convex-morse}.
+
+\begin{proposition}[Massot \cite{Mas12}]
+\label{prop:cotangent-open-book}
+Let $\pi:V\to\Sigma_g$ be the bundle of cooriented lines of a closed
+oriented surface of genus $g\geq1$, with its canonical contact
+structure $\xiCan$. Then $V$ admits a genus-one open book supporting
+$\xiCan$ that contains a Legendrian fiber $\pi^{-1}(q)$ in the
+interior of one of its pages, for some $q\in\Sigma_g$.
+\end{proposition}
+
+\begin{proof}[Sketch of the Proof]
+In Step~1, we recall Massot's adaptation of Giroux's construction
+of a convex Morse function. In Step~2, we use Massot's argument
+to obtain an open book supporting the canonical contact structure and observe that one of its pages
+contains a Legendrian fiber. In Step~3, we choose the Morse function
+on the base following Dehornoy--Ozbagci and show that the resulting
+open book has genus one.
+	
+\emph{Step 1. The general construction.} Let $f:\Sigma_g\to\mathbb R$ be a Morse function and choose a
+pseudo-gradient $X$ of $f$ whose linearization has
+real, distinct eigenvalues at each critical point, using the local
+choices of \cite[Section~2.1]{Mas12}.
+Since $d\pi(\widehat X)=X\circ\pi$, the lift $\widehat X$ is
+vertical precisely over the critical points of $f$.
+For each such point $p$, write $V_p=\pi^{-1}(p)$.
+The condition on the eigenvalues implies that
+$\widehat X|_{V_p}$ is a pseudo-gradient of a Morse function
+$g_p:V_p\to\mathbb R$ with four critical points, corresponding
+to the two eigendirections of $d_pX$, each with its two possible
+coorientations.
+
+Using local trivializations, extend the functions $g_p$
+constantly in the base direction to neighborhoods of their
+respective fibers. Choose cutoff
+functions $\chi_p$ with disjoint supports in these neighborhoods,
+equal to one near $V_p$, and set
+\[
+F=f\circ\pi+
+\varepsilon\sum_{p\in\operatorname{Crit}(f)}\chi_p g_p.
+\]
+For sufficiently small $\varepsilon>0$, $F$ is a Morse function and
+$\widehat X$ is a pseudo-gradient of $F$, as Massot verifies in
+\cite[Section~2.1]{Mas12}. Since the flow of $\widehat X$ preserves
+$\xiCan$, the pair $(F,\widehat X)$ is a $\xiCan$-convex Morse function.
+
+\smallskip\noindent\emph{Step 2. An open book with a page containing a fiber.}
+If we take $f$ with critical values $-1$, $0$ and $1$ at its
+minima, saddles and maxima, respectively, and choose each $g_p$
+to have value $-1$ at its minima and $1$ at its maxima, then,
+for sufficiently small $\varepsilon>0$, it is shown in \cite[Section~2.2]{Mas12} that the pair
+$(F,\widehat X)$ is an ordered $\xiCan$-convex Morse function,
+with zero separating the critical values of indices one and two.\footnote{Massot uses critical values
+	$0,1,2$ on the base and takes $1$ as the separating regular
+	value on the total space. Our normalization places the
+	separating regular value at $0$.}
+
+Since $\widehat X$ projects to $X$, its characteristic surface is
+\[
+ C=C_{\widehat X}=\{(x,\ell)\in V:X_x\in\ell\}.
+\]
+Proposition~\ref{prop:giroux-convex-open-book} gives an open
+book with binding $B=C\cap F^{-1}(0)$ and a page
+$P=\overline{C\cap\{F<0\}}$. Since $\Sigma_g$ is closed, $f$ has a minimum; choose one and call it
+$q$. The equality $X_q=0$ puts the whole Legendrian fiber
+$K=\pi^{-1}(q)$ in $C$. We take $\varepsilon$ small enough that
+$F<0$ on $K$, so $K$ lies in the interior of $P$.
+
+By Proposition~\ref{prop:giroux-convex-open-book}, to make this open book support $\xiCan$ we might need to allow a perturbation of this open book near the binding. Since $K$ lies in the
+interior of $P$, this adjustment can be supported away from $K$.
+The resulting open book supports $\xiCan$ and has a page agreeing
+with $P$ near the same Legendrian fiber $K$.
+
+\smallskip\noindent\emph{Step 3. Choose the Morse function and compute the genus.}
+To choose the Morse function, we use the following configuration
+from Dehornoy--Ozbagci \cite{DO24}. Consider a collection of $2g$
+simple closed curves on $\Sigma_g$
+whose union $\Gamma$ is connected, has exactly $2g$ transverse
+double points and no other intersections, and cuts the surface
+into two open disks. We also require that each arc between
+crossings have a different complementary disk on either side.
+
+Set $f=0$ on $\Gamma$, taking $f$ negative in one complementary disk
+and positive in the other. Near each crossing, use the saddle model
+$f(u,v)=uv$, and along the remaining arcs use a signed transverse
+coordinate. Extend over the two disks with a single minimum $q$ of
+value $-1$ in the negative disk and a single maximum of value $1$
+in the positive disk, with no other critical points. Thus $f$ has
+one minimum, $2g$ saddles of value zero, and one maximum.
+
+At the saddles, choose $X$ and the fiber functions $g_p$ as in
+Massot's local model \cite[Section~2.2]{Mas12}. His calculation
+gives two binding components for each of the $2g$ curves and a
+contribution of $-2$ to $\chi(P)$ for each of the $2g$ saddles.
+Thus $P$ has $4g$ boundary components and $\chi(P)=-4g$, so
+\[
+2-2g(P)-4g=-4g,
+\]
+and $P$ has genus one. The adjustment near the binding preserves
+this genus.
+\end{proof}
+
+
+\subsection{An example over a genus-two surface}\label{sec:genus-two-example}
+
+Figure~\ref{fig:genus-two-morse} shows a choice of Morse function
+for Step~3 when $g=2$. We draw $\Sigma_2$ as a regular octagon with
+opposite sides identified by translation. The center is the minimum
+$q$, the side midpoints give four saddles, and the eight vertices
+represent a single point, the maximum.
+
+Here is an explicit description of the level curves. The quotient of
+$\Sigma_2$ by the half-turn about the center of the octagon is a
+sphere. Write $z$ for the quotient map in a complex coordinate on
+the sphere chosen so that the minimum lies over $0$, the maximum
+over $\infty$, and the four saddles over $1,i,-1,-i$. The function
+drawn in the figure is
+\[
+ f=\frac{|z|-1}{|z|+1},
+\]
+with $f=1$ over $\infty$. The function is smooth at the minimum
+because there is a local coordinate $w$ with $z=w^2$ there. Using
+$1/z$ gives the same conclusion at the maximum. The zero level is
+the union of four simple closed curves meeting at the four saddles.
+For $-1<s<0$, the level $f^{-1}(s)$ is a circle around $q$. For
+$0<s<1$, it appears as arcs near the corners of the octagon.
+Identifying opposite sides joins these arcs into one circle around
+the maximum.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.42\linewidth]{figures/morse-levels.pdf}
+  \caption{Level curves of $f$ on $\Sigma_2$. The colored curves
+    form the zero level. The dashed circle bounds the disk around
+    $q$ drawn separately in Figure~\ref{fig:genus-two-page}.}
+  \label{fig:genus-two-morse}
+\end{figure}
+
+To draw the bundle of cooriented lines $\pi:V\to\Sigma_2$, we cut
+out a small disk around $q$ and draw it enlarged on the right in
+Figure~\ref{fig:genus-two-page}. Above a fixed point $x$, moving
+from bottom to top runs once through the cooriented lines in
+$T_x\Sigma_2$. In each piece we identify the top and bottom, and in
+the octagon we identify opposite sides at the same height.
+Write $t$ for the height over the punctured octagon and $\tau$ for
+the height over the disk, both measured in turns. If $\sigma$ runs
+counterclockwise around the rim of the disk, also in turns, the two
+pieces are glued at the rim by
+\[
+ t=\tau-2\sigma\pmod{1}.
+\]
+Thus one trip around the rim at constant height on the right makes
+two turns downward in the fiber coordinate on the left.
+
+The blue surface is the page $P$ described in Step~2. Its eight
+boundary components form the binding, and the four saddles give
+$\chi(P)=-8$, so $P$ has genus one. The red segment over $q$
+represents the entire circle $K=\pi^{-1}(q)$. To see why it lies
+in the interior of $P$, recall that $X_q=0$. Every cooriented line
+over $q$ therefore belongs to the characteristic surface $C$, and
+$F$ is negative along all of $K$. Its tangent vectors project
+to zero under $d\pi$, so $K$ is Legendrian for $\xiCan$.
+
+In the \companionlink{interactive animations}, you can follow the level
+curves through the saddles and rotate the view to see the Legendrian
+fiber inside the page.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.83\linewidth]{figures/open-book-page.pdf}
+  \caption{A page of the open book supporting $\xiCan$ on $V$.
+    The two pieces of the blue surface join under the identifications
+    described above. In the solid torus on the right, the endpoints
+    of the red segment are identified to give the Legendrian fiber $K$.}
+  \label{fig:genus-two-page}
+\end{figure}
+
+\subsection{Legendrian links on pages of open books}
+\label{sec:rational}\label{sec:placement}
+Ozbagci \cite[Theorem~11]{Ozb06} gives an algorithm for constructing
+an open book supporting a contact structure obtained by rational
+contact surgery on a Legendrian link in the standard contact $S^3$.
+Onaran \cite[Theorem~5.10]{Ona10} shows that if a Legendrian
+knot lies in the interior of a page of a planar open book supporting
+a given contact structure, then any specified nonzero rational contact
+surgery on it produces a contact structure supported by a planar open
+book. Both arguments use Etnyre's observation \cite{Etn04} that either
+stabilization of a Legendrian knot on a page of an open book supporting
+the given contact structure can be realized on a page of a trivial
+positive stabilization of that open book. See also Onaran
+\cite[Lemma~2.1(1) and Figure~2]{Ona10}. Here a
+\emph{trivial positive stabilization} is the open book obtained from
+the original one by plumbing a positive Hopf band along a
+boundary-parallel properly embedded arc in one of its pages.
+
+The following proposition isolates a construction
+underlying their proofs.
+
+\begin{proposition}[Ozbagci \cite{Ozb06}, Onaran \cite{Ona10}]
+\label{lem:rational-placement}
+Let $\mathcal{O}$ be a genus-$h$ open book on a closed oriented
+three-manifold $Y$, and suppose that it supports a contact structure
+$\xi$. Let $L$ be a Legendrian knot in the interior of one of its pages.
+Consider a Legendrian link obtained from $L$
+by iterated Legendrian push-offs and stabilizations, where at each stage
+either operation may be applied to any component already constructed.
+Then the components of this link are contained on pairwise distinct
+pages of a genus-$h$ open book $\mathcal{O}'$ on $Y$ supporting $\xi$,
+obtained up to isotopy from $\mathcal{O}$ by finitely many trivial positive
+stabilizations.
+\end{proposition}
+
+\begin{proof}[Sketch of the Proof]
+Starting with $L$ on the given page of $\mathcal{O}$, we follow the sequence of
+push-offs and stabilizations that produces the given link. We prove by
+induction that the components present at each stage lie on pairwise
+distinct pages of a genus-$h$ open book supporting $\xi$.
+
+The initial case is the hypothesis that $L$ lies in the interior of a
+page of $\mathcal{O}$. Suppose now that a
+link $L'$ has been constructed and its components lie on pairwise
+distinct pages of a genus-$h$ open book supporting $\xi$, obtained
+up to isotopy from $\mathcal{O}$ by trivial positive stabilizations. Let $K$ be
+the component of $L'$ to which the next operation is applied.
+
+If the next operation is a push-off, work in a sufficiently small
+standard Legendrian neighborhood of $K$, disjoint from the other
+components of $L'$. Choose a contact form for $\xi$ satisfying the
+support conditions for the current open book. After a local isotopy of
+the open book near $K$, the nearby pages are locally obtained from the
+page containing $K$ by the Reeb flow of this contact form.
+A small nonzero translate of $K$ by the flow of the Reeb vector field
+is therefore a Legendrian push-off. Choose the translation time so that
+the new component lies on a page different from those already
+used.\footnote{In \cite[Section~3]{Ozb06}, the final surgery link
+  is described as lying on a single page, while in the proof of
+  \cite[Theorem~5.10]{Ona10}, several Legendrian push-offs are described
+  as lying on the same page. We may be overlooking an implicit
+  convention here, but such a placement cannot use parallel curves
+  cobounding an annulus in the interior of the page. Indeed, the
+  exterior derivative of a compatible contact form is positive there,
+  so these curves cannot both be Legendrian, by Stokes' theorem. We
+  therefore realize the push-offs on distinct nearby pages.}
+
+If the next operation is a stabilization of $K$, use a trivial positive
+stabilization of the current open book and the local move of
+\cite[Lemma~2.1(1) and Figure~2]{Ona10}. This realizes the prescribed
+stabilization of $K$ on the enlarged page corresponding to the page
+that contained $K$. Since the stabilization is trivial, the genus of
+the open book stays $h$; see also
+\cite[Section~5]{Ona10}.
+Since the other components of $L'$ lie in the interiors of different
+pages, we can perform the local construction away from them. The new
+open book supporting $\xi$ therefore agrees with the previous one near
+these components. After replacing $K$ by its stabilization, all
+components again lie in the interiors of pairwise distinct pages.
+
+In either case, the resulting link satisfies the inductive assertion,
+proving what we wanted.
+\end{proof}
+
+

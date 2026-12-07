@@ -1,0 +1,44 @@
+\documentclass[11pt,a4paper]{amsart}
+\input{preamble.tex}
+
+\title[Genus-one open books on Seifert fibered contact manifolds]{From the bundle of cooriented lines\\to unexpected genus-one open books\\on Seifert fibered contact manifolds}
+\author{Eric Stenhede}
+\address{University of Vienna}
+\email{eric.stenhede@univie.ac.at}
+\date{November 13, 2026}
+
+\begin{document}
+\begin{abstract}
+Let $Y$ be a closed oriented Seifert fibered three-manifold with oriented
+base of positive genus and at most one exceptional fiber. We show that
+every positive cooriented contact structure on $Y$ with maximal twisting
+number $-1$ relative to this fibration has support genus at most one.
+Now consider an open book whose page has positive genus and one
+boundary component. If its monodromy is a positive power of the
+right-handed boundary twist, it follows that the contact structure
+it supports has support genus one. Some of these contact
+manifolds admit Stein fillings of arbitrarily large Euler characteristic.
+We also obtain support genus one for Boothby--Wang contact structures on
+circle bundles of negative Euler number over closed oriented surfaces of
+positive genus. We accompany this paper with some renderings that can
+be found \companionlink{here}.
+\end{abstract}
+\maketitle
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+\smallskip
+
+\input{sections/01-introduction.tex}
+\input{sections/02-preliminaries.tex}
+\input{sections/03-cotangent-fiber.tex}
+\input{sections/04-main-proof.tex}
+\input{sections/05-applications.tex}
+
+% Allow the references to start on the preceding text page.
+\enlargethispage{2\baselineskip}
+\bibliographystyle{alpha}
+\bibliography{references}
+% Keep the affiliation with the final bibliography page.
+\enlargethispage{3\baselineskip}
+\end{document}
