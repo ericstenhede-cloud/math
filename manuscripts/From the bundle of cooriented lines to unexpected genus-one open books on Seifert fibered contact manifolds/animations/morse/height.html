@@ -1,0 +1,180 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Morse height graph</title><style>
+*{box-sizing:border-box}body{margin:0;background:#fcfcfa;color:#203336;font:15px/1.45 system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:24px clamp(12px,4vw,48px)}header{display:flex;align-items:center;justify-content:space-between;gap:15px}h1{font:400 clamp(26px,4vw,43px)/1.1 Georgia,serif;margin:0}a,button{font:inherit;color:#285f62;background:white;border:1px solid #b9c8c7;padding:7px 12px;border-radius:5px;text-decoration:none}canvas{display:block;width:100%;height:clamp(300px,62vh,650px);background:white;border:1px solid #dce4e1;border-radius:6px;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}input{flex:1;min-width:120px;accent-color:#176e72}output{font-variant-numeric:tabular-nums}p{color:#4f6567;margin:11px 0 15px}button{cursor:pointer}a:focus-visible,button:focus-visible,canvas:focus-visible{outline:2px solid teal}small{display:block;margin-top:10px;color:#4f6567}
+.camera{margin-top:14px;display:grid;align-items:center;gap:6px 12px;grid-template-columns:auto minmax(100px,1fr) auto minmax(100px,1fr)}.camera output{display:inline-block;min-width:3em;text-align:right}.camera input{min-width:0;width:100%}@media(max-width:600px){.camera{grid-template-columns:auto 1fr}}
+</style></head><body><main><nav aria-label="Figure navigation" style="margin-bottom:10px;font:13px system-ui"><a style="color:#365f6e" href="../../index.html">← All figures</a></nav><header><h1>The graph of the Morse function</h1><a href="index.html" id="back">Flat contours</a></header><p>Height gives the value of <i>f</i> above the octagon. The center is the minimum <i>q</i>. The eight peaks become a single maximum when opposite sides are identified. The pointed appearance of each corner comes from cutting the smooth surface into the flat octagon.</p><canvas id="surface" tabindex="0" aria-label="Rotatable height graph over the octagon. Drag or use the arrow keys to rotate."></canvas><div class="controls"><label for="height">Level of <i>f</i></label><output id="value"></output><input id="height" type="range" min="-100" max="100" step="1" value="0"><button id="play" type="button" aria-label="Play or pause the level sweep">Play</button><button id="zero">Middle level</button><button id="reset">Reset view</button></div><div class="camera"><label for="azimuth">Azimuth <output id="azValue"></output></label><input id="azimuth" type="range" min="-180" max="180" value="-17"><label for="tilt">Camera tilt <output id="tiltValue"></output></label><input id="tilt" type="range" min="-80" max="89" value="58"></div><small>Drag or use the arrow keys to rotate. At height zero, the four colors trace the four circles through the paired sides.</small></main>
+<script id="octagon-geometry">
+const PI=Math.PI,A=2.5189270468096536,ap=Math.cos(PI/8),corner=[ap,Math.sin(PI/8)],capRadius=.32;
+const turn=(p,a)=>[p[0]*Math.cos(a)-p[1]*Math.sin(a),p[0]*Math.sin(a)+p[1]*Math.cos(a)];
+const vertices=Array.from({length:8},(_,i)=>turn(corner,i*PI/4));
+const midpoint=i=>[ap*Math.cos(i*PI/4),ap*Math.sin(i*PI/4)];
+const quad=[];
+for(let i=0;i<72;i++){
+ let x=Math.cos(PI*(i+.75)/(72+.5)),dp;
+ for(let j=0;j<24;j++){
+  let p0=1,p=x;for(let k=2;k<=72;k++){const q=((2*k-1)*x*p-(k-1)*p0)/k;p0=p;p=q}
+  dp=72*(x*p-p0)/(x*x-1);const next=x-p/dp;if(Math.abs(next-x)<4e-16){x=next;break}x=next;
+ }
+ const q=(1+x)/2,t=1-q*q;quad.push([t,2*q/((1-x*x)*dp*dp)]);
+}
+// In the lower disk X=w²; near the upper disk's corner X=u⁻². The
+// choice of branch sends u real positive from vertex 0 toward the right midpoint.
+function firstSector(value,sigma,positive=value>0){
+ if(value===-1)return [0,0];if(value===1)return corner.slice();
+ if(value===0&&(sigma===0||sigma===PI/4))return midpoint(sigma===0?0:1);
+ const rho=Math.sqrt((1-Math.abs(value))/(1+Math.abs(value))),angle=positive?-sigma:sigma;
+ const q=Math.pow(rho,8),qx=q*Math.cos(8*angle),qy=q*Math.sin(8*angle);
+ let re=0,im=0;for(const [t,weight] of quad){
+  const t8=Math.pow(t,8),x=1-t8*qx,y=-t8*qy,m=Math.hypot(x,y),sr=Math.sqrt((m+x)/2),si=y/(2*sr),fac=weight*(positive?t*t:1)/m;
+  re+=fac*sr;im-=fac*si;
+ }
+ if(positive){const [x,y]=turn([re,im],3*angle-PI/2);return [corner[0]+2*rho**3*x/A,corner[1]+2*rho**3*y/A]}
+ const [x,y]=turn([re,im],angle);return [2*rho*x/A,2*rho*y/A];
+}
+const curveCache=new Map();
+function contours(level){
+ if(curveCache.has(level))return curveCache.get(level);
+ const segment=Array.from({length:121},(_,j)=>firstSector(level,(PI/4)*Math.sin((PI/2)*j/120)**2));
+ const result=Array.from({length:8},(_,i)=>segment.map(p=>turn(p,i*PI/4)));
+ curveCache.set(level,result);return result;
+}
+const palette=['#67518a','#b7532a','#007e72','#365b99'];
+const numbers=a=>a.map(x=>(Math.abs(x)<.0000005?0:x).toFixed(5)).join(' ');
+const path=arr=>'M'+arr.map(numbers).join('L');
+const dAttr=arr=>'<path d="'+path(arr)+'"';
+function makeSVG(level,opt){
+ const zero=contours(0),active=contours(level);
+ let drawing='<path d="'+path(vertices)+'Z" fill="#fcf0db"/><path d="'+path(zero.flat())+'Z" fill="#e4f0ed"/>';
+ if(opt.guides){
+  for(const g of [-.65,-.36,.19,.42])drawing+='<path d="'+contours(g).map(path).join('')+'" fill="none" stroke="'+(g<0?'#9ebdbd':'#c6ac85')+'" stroke-width=".0033"/>';
+ }
+ if(opt.cap)drawing+='<circle r="'+capRadius+'" fill="none" stroke="#58727a" stroke-width=".004" stroke-dasharray=".017 .015"/>';
+ for(let j=0;j<8;j++)drawing+=dAttr(zero[j])+' fill="none" stroke="'+(opt.colors?palette[j%4]:'#3a595d')+'" opacity="'+(opt.trace>=0&&opt.trace!==j%4?.13:level===0?1:.65)+'" stroke-width="'+(level===0?.011:.005)+'" stroke-linecap="round" stroke-linejoin="round"/>';
+ if(level!==0&&Math.abs(level)!==1){
+  const paths=active.map(path).join('');
+  drawing+='<path d="'+paths+'" fill="none" stroke="#fff" stroke-width=".019"/><path d="'+paths+'" fill="none" stroke="'+(level<0?'#0b626b':'#964e28')+'" stroke-width=".010" stroke-linecap="round" stroke-linejoin="round"/>';
+ }
+ drawing+='<path d="'+path(vertices)+'Z" fill="none" stroke="#66777c" stroke-width=".0045"/>';
+ // Each pair shares its symbol under the side translation, away from a saddle.
+ if(opt.pairs)for(let j=0;j<8;j++){
+  const n=midpoint(j),h=j*PI/4,sign=j<4?1:-1,side=turn([0,.17*sign],h),x=n[0]+side[0],y=n[1]+side[1];
+  const count=1+j%4,ticks=[];for(let n=0;n<count;n++){const offset=(n-(count-1)/2)*.013;ticks.push('M-.009 '+offset+'h.018')}
+  drawing+='<path transform="translate('+numbers([x,y])+') rotate('+(45*j)+')" d="'+ticks.join('')+'" stroke="#5a696c" stroke-width=".0035" stroke-linecap="round"/>';
+ }
+ if(opt.points||level===-1){
+  if(level===-1)drawing+='<circle r=".035" fill="none" stroke="#0b626b" stroke-width=".007"/>';
+  drawing+='<circle r=".013" fill="#273940"/>';
+ }
+ if(opt.points)for(let j=0;j<8;j++){
+  const [x,y]=midpoint(j);drawing+='<path transform="translate('+numbers([x,y])+')" d="M0 .017L.017 0L0 -.017L-.017 0Z" fill="#fff" stroke="#2b3a3d" stroke-width=".005"/>';
+ }
+ if(opt.points||level===1)for(const [x,y] of vertices){
+  if(level===1)drawing+='<circle cx="'+x+'" cy="'+y+'" r=".034" fill="none" stroke="#964e28" stroke-width=".007"/>';
+  drawing+='<circle cx="'+x+'" cy="'+y+'" r=".0125" fill="#f2dcc1" stroke="#836548" stroke-width=".0045"/>';
+ }
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="-1.075 -1.075 2.15 2.15" role="img" aria-labelledby="oct-title oct-desc"><title id="oct-title">Morse level '+level+' in the translation octagon</title><desc id="oct-desc">The center marks one minimum, four opposite midpoint pairs give four saddles, and the eight corner copies give one maximum after gluing.</desc><rect x="-1.075" y="-1.075" width="2.15" height="2.15" fill="#ffffff"/><g transform="scale(1 -1)">'+drawing+'</g></svg>';
+}
+const defaults={colors:true,guides:true,cap:true,points:true,pairs:true};
+</script>
+<script>
+const canvas=document.getElementById('surface'),ctx=canvas.getContext('2d'),range=document.getElementById('height'),output=document.getElementById('value');
+const tess=30,steps=24,tau=Math.PI/180;
+let az=-17*tau,tilt=58*tau,level=0,mesh=[],queued=false;
+const rows=Array.from({length:2*steps+1},(_,i)=>(i-steps)/steps);
+function rowAt(h){
+ return contours(h).map(s=>Array.from({length:tess+1},(_,k)=>[...s[k*120/tess],h*.56]));
+}
+function createMesh(){
+ const heights=[...rows];
+ if(!heights.some(h=>Math.abs(h-level)<1e-9))heights.push(level);
+ heights.sort((a,b)=>a-b);
+ const rings=heights.map(rowAt);mesh=[];
+ for(let r=0;r<heights.length-1;r++)for(let s=0;s<8;s++)for(let j=0;j<tess;j++){
+ const low=rings[r][s],high=rings[r+1][s],h=(heights[r]+heights[r+1])/2;
+ const p=[low[j],low[j+1],high[j+1],high[j]];
+ const ux=p[2][0]-p[0][0],uy=p[2][1]-p[0][1],uz=p[2][2]-p[0][2],vx=p[3][0]-p[1][0],vy=p[3][1]-p[1][1],vz=p[3][2]-p[1][2];
+ let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;const len=Math.hypot(nx,ny,nz)||1,orient=nz<0?-1:1;
+ const light=(.22*nx-.38*ny+.75*nz)*orient/len;
+ const tint=h<0?[178,211,202]:[234,198,148],shade=.88+.14*light;
+ const color='rgb('+tint.map(v=>Math.round(v*shade))+')';
+ mesh.push({p,color,s,j,low:heights[r],high:heights[r+1]});
+ }
+}
+function draw(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(2,devicePixelRatio||1);
+ if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='white';ctx.fillRect(0,0,w,h);
+ const scale=Math.min(w/2.28,h/2.40),ca=Math.cos(az),sa=Math.sin(az),ct=Math.cos(tilt),st=Math.sin(tilt);
+ const project=p=>{const x=ca*p[0]-sa*p[1],y=sa*p[0]+ca*p[1];return [w/2+scale*x,h*.55-scale*(ct*p[2]+st*y),st*p[2]-ct*y]};
+ let polys=mesh.map(m=>{const pp=m.p.map(project);return {m,pp,depth:pp.reduce((v,p)=>v+p[2],0)/4}});
+ polys.sort((a,b)=>a.depth-b.depth);ctx.lineJoin='round';ctx.lineCap='round';
+ function segment(a,b,color,width){ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
+ for(const {m,pp} of polys){
+ ctx.beginPath();ctx.moveTo(pp[0][0],pp[0][1]);for(let i=1;i<4;i++)ctx.lineTo(pp[i][0],pp[i][1]);ctx.closePath();ctx.fillStyle=m.color;ctx.fill();ctx.strokeStyle=m.color;ctx.lineWidth=.68;ctx.stroke();
+ if(m.low>=0){if(m.j===0)segment(pp[0],pp[3],'#665846',1);if(m.j===tess-1)segment(pp[1],pp[2],'#665846',1)}
+ for(const [v,a,b] of [[m.low,0,1],[m.high,3,2]]){
+ if(Math.abs(v)===1)continue;
+ if(Math.abs(v-level)<1e-8)segment(pp[a],pp[b],v===0?palette[m.s%4]:(v<0?'#035854':'#834018'),2.7);
+ else if(v===0)segment(pp[a],pp[b],'#50615c',1.2);
+ else if(Math.abs(v*4-Math.round(v*4))<1e-9)segment(pp[a],pp[b],v<0?'#789c93':'#b19167',.7)
+ }
+ }
+ if(Math.abs(level)===1){
+ const pts=level<0?[[0,0,-.56]]:vertices.map(p=>[...p,.56]);
+ for(const p of pts){const [x,y]=project(p);ctx.beginPath();ctx.arc(x,y,4,0,2*Math.PI);ctx.fillStyle=level<0?'#174a47':'#80441e';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.4;ctx.stroke()}
+ }
+}
+function redraw(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;draw()})}}
+function update(){level=Number(range.value)/100;output.value=(level>0?'+':'')+level.toFixed(2);document.getElementById('back').href='index.html?level='+range.value;createMesh();redraw()}
+
+range.oninput=update;document.getElementById('zero').onclick=()=>{range.value=0;update()};document.getElementById('reset').onclick=()=>{az=-17*tau;tilt=58*tau;syncCamera();redraw()};
+const azInput=document.getElementById('azimuth'),tiltInput=document.getElementById('tilt');
+function syncCamera(){azInput.value=Math.round(az/tau);tiltInput.value=Math.round(tilt/tau);document.getElementById('azValue').value=azInput.value+'°';document.getElementById('tiltValue').value=tiltInput.value+'°'}
+azInput.oninput=tiltInput.oninput=()=>{az=Number(azInput.value)*tau;tilt=Number(tiltInput.value)*tau;syncCamera();redraw()};syncCamera();
+function rotate(dx,dy){az=Math.atan2(Math.sin(az+dx*.009),Math.cos(az+dx*.009));tilt=Math.max(-80*tau,Math.min(89*tau,tilt+dy*.008));syncCamera();redraw()}
+let drag=null;canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};canvas.onpointermove=e=>{if(drag){rotate(e.clientX-drag[0],e.clientY-drag[1]);drag=[e.clientX,e.clientY]}};canvas.onpointerup=canvas.onpointercancel=()=>{drag=null};
+canvas.onkeydown=e=>{let d={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowDown:[0,-12],ArrowUp:[0,12]}[e.key];if(d){e.preventDefault();rotate(...d)}};new ResizeObserver(redraw).observe(canvas);update();
+
+const playbackSlider=document.getElementById('height');
+const playButton=document.getElementById('play');
+let playbackTimer;
+function pausePlayback(){
+  clearTimeout(playbackTimer);
+  playbackTimer=undefined;
+  playButton.textContent='Play';
+}
+function setLevelTick(tick){
+  playbackSlider.value=String(Math.max(-100,Math.min(100,Math.round(tick))));
+  update();
+}
+function advanceLevel(){
+  const tick=Number(playbackSlider.value);
+  if(tick===100){pausePlayback();return}
+  // Visit 0 exactly even when resuming from an odd slider tick.
+  const next=tick<0?Math.min(0,tick+2):Math.min(100,tick+2);
+  setLevelTick(next);
+  playbackTimer=setTimeout(advanceLevel,next===0?740:85);
+}
+let freshSweep=true;
+playButton.onclick=()=>{
+  if(playbackTimer!==undefined){pausePlayback();return}
+  if(freshSweep||Number(playbackSlider.value)===100)setLevelTick(-100);
+  freshSweep=false;
+  playButton.textContent='Pause';
+  playbackTimer=setTimeout(advanceLevel,350);
+};
+playbackSlider.addEventListener('input',()=>{freshSweep=false;pausePlayback()});
+for(const id of ['zero','trace']){
+  document.getElementById(id)?.addEventListener(id==='trace'?'change':'click',()=>{freshSweep=false;pausePlayback()});
+}
+const levelKey='morse-level:'+location.href.split(/[?#]/)[0].replace(/[^/]+$/,'');
+window.addEventListener('pagehide',()=>{
+  pausePlayback();
+  try{sessionStorage.setItem(levelKey,playbackSlider.value)}catch{}
+});
+window.addEventListener('pageshow',event=>{
+  const returned=event.persisted||performance.getEntriesByType('navigation')[0]?.type==='back_forward';
+  let tick=new URLSearchParams(location.search).get('level');
+  if(returned){try{tick=sessionStorage.getItem(levelKey)??tick}catch{}}
+  if(tick!==null&&Number.isFinite(Number(tick))){freshSweep=false;setLevelTick(Number(tick))}
+});
+</script></body></html>

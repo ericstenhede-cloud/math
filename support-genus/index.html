@@ -1,4 +1,171 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Genus-one open books · Eric Stenhede</title>
-<style>body{max-width:48rem;margin:10vh auto;padding:0 6vw;background:#fafbf7;color:#17292e;font:1.15rem/1.6 Georgia,serif}h1{font-size:clamp(2rem,4vw,3.8rem);line-height:1.1}a{color:#185853}nav{display:flex;gap:2rem;flex-wrap:wrap}</style>
-<main><h1>From the bundle of cooriented lines to unexpected genus-one open books on Seifert fibered contact manifolds</h1><p>Eric Stenhede · University of Vienna</p><nav><a href="../manuscripts/From%20the%20bundle%20of%20cooriented%20lines%20to%20unexpected%20genus-one%20open%20books%20on%20Seifert%20fibered%20contact%20manifolds/paper.pdf">Read the paper (PDF)</a><a href="https://github.com/ericstenhede-cloud/math/tree/main/manuscripts/From%20the%20bundle%20of%20cooriented%20lines%20to%20unexpected%20genus-one%20open%20books%20on%20Seifert%20fibered%20contact%20manifolds">Paper repository</a></nav></main></html>
+<html lang="en">
+<head>
+<base href="../manuscripts/From%20the%20bundle%20of%20cooriented%20lines%20to%20unexpected%20genus-one%20open%20books%20on%20Seifert%20fibered%20contact%20manifolds/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The manuscript, interactive figures, and supplementary renderings for Eric Stenhede’s paper on genus-one open books on Seifert fibered contact manifolds.">
+<title>Genus-one open books · Eric Stenhede</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #17292e; --muted: #435d63; --teal: #185853;
+    --line: #cbd6d1; --paper: #fafbf7; --white: #fff;
+    --serif: "STIX Two Text", "Baskervville", Cambria, Georgia, serif;
+    --sans: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.53 var(--sans); }
+  .shell { width: min(1190px, 90%); margin-inline: auto; }
+  a { color: var(--teal); text-decoration-thickness: 1px; text-underline-offset: .22em; }
+  a:hover { color: #0c403d; text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 3px solid #aa511f; outline-offset: 4px; }
+  .skip { position: absolute; top: -4em; left: 1em; z-index: 1; background: white; padding: .5em; }
+  .skip:focus { top: .5em; }
+  header { border-bottom: 1px solid var(--line); }
+  header .shell, footer .shell { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .75rem 2rem; }
+  header .shell { padding-block: 1rem; }
+  header b { font: 600 1.05rem var(--sans); }
+  nav, .links { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem 1.3rem; }
+  nav { font-size: .94rem; }
+  nav a { text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  section { scroll-margin-block: 1rem; }
+  .intro { padding: clamp(2.4rem, 5vw, 4.7rem) 0 clamp(2.3rem, 4vw, 3.8rem); }
+  .intro-grid { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: clamp(2rem, 4.5vw, 4.25rem); }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.1; }
+  h1 { margin: 0 0 1rem; font-size: clamp(2.25rem, 3.8vw, 3.55rem); letter-spacing: -.038em; text-wrap: pretty; }
+  h2 { margin: 0 0 1.25rem; font-size: clamp(1.95rem, 3.1vw, 2.8rem); letter-spacing: -.03em; }
+  h3 { margin: .25rem 0 .58rem; font-size: clamp(1.5rem, 2.1vw, 1.95rem); letter-spacing: -.018em; }
+  p, figure { margin: 0; } p { max-width: 67ch; }
+  .byline { color: var(--muted); font-size: .98rem; }
+  .primary { display: inline-block; margin-top: 1.45rem; padding: .69rem 1.05rem; background: var(--teal); color: white; border-radius: .2rem; font-weight: 600; text-decoration: none; }
+  .primary:hover { color: white; background: #0c4442; }
+  .hero-plate, .plate { display: block; background: white; line-height: 0; border: 1px solid var(--line); overflow: hidden; }
+  .hero-plate img, .plate img { width: 100%; height: 100%; display: block; object-fit: contain; }
+  .hero-plate { padding: clamp(.55rem, 2vw, 1.4rem); aspect-ratio: 1.9; }
+  figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .6rem 0 0; color: var(--muted); font-size: .88rem; }
+  figcaption a { flex-shrink: 0; }
+  .group { padding: clamp(2rem, 4vw, 3.3rem) 0; border-top: 1px solid var(--line); }
+  .spread { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.8rem, 4vw, 3.8rem); }
+  .plate { height: clamp(190px, 23vw, 285px); padding: .9rem; margin-bottom: 1.15rem; }
+  .meta { color: var(--muted); font-size: .85rem; font-weight: 600; letter-spacing: .025em; }
+  .summary { color: var(--muted); }
+  .links { margin-top: .9rem; font-size: .96rem; }
+  .action { font-weight: 650; }
+  .note { margin-top: 1.4rem; color: var(--muted); font-size: .92rem; max-width: 86ch; }
+  .studies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1.8rem, 4vw, 3.8rem); }
+  .study { display: grid; grid-template-columns: 90px minmax(0, 1fr); align-content: start; gap: 1.1rem; padding: 1.1rem 0; border-top: 1px solid var(--line); }
+  .study .thumb { display: flex; align-items: center; align-self: start; aspect-ratio: 1.12; background: white; border: 1px solid var(--line); }
+  .thumb img { object-fit: contain; display: block; width: 100%; max-height: 100%; }
+  .study h3 { font-size: 1.32rem; margin: .04rem 0 .27rem; }
+  .study p { color: var(--muted); font-size: .93rem; }
+  .study .links { margin-top: .4rem; font-size: .9rem; }
+  .experiment { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); align-items: center; gap: clamp(1.3rem, 3vw, 2.8rem); margin-top: 1.1rem; }
+  .experiment .plate { height: clamp(150px, 17vw, 220px); margin: 0; }
+  footer { padding-block: 1.5rem 2.2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .91rem; }
+  @media(max-width: 780px) {
+    .intro-grid { grid-template-columns: 1fr; gap: 1.35rem; }
+    .hero-plate { height: auto; aspect-ratio: 2.65; }
+    .byline { font-size: .93rem; }
+    .primary { margin-top: 1rem; }
+    .studies { grid-template-columns: 1fr; }
+  }
+  @media(max-width: 620px) {
+    .shell { width: 90%; }
+    header .shell { align-items: center; gap: .35rem 1.3rem; }
+    nav { gap: .2rem .9rem; font-size: .86rem; }
+    .spread { grid-template-columns: 1fr; gap: 2.2rem; }
+    .experiment { grid-template-columns: 1fr; }
+    .plate { height: clamp(185px, 52vw, 250px); }
+    .hero-plate { aspect-ratio: 2; }
+    .study { grid-template-columns: 70px minmax(0, 1fr); gap: .8rem; }
+  }
+</style>
+</head>
+<body>
+<a href="/math/support-genus/#main" class="skip">Skip to the paper</a>
+<header><div class="shell">
+  <b>Interactive supplement</b>
+  <nav aria-label="Gallery sections"><a href="/math/support-genus/#figures">Paper figures</a><a href="/math/support-genus/#stabilizations">Stabilizations</a><a href="/math/support-genus/#studies">Further views</a><a href="https://github.com/ericstenhede-cloud/math">GitHub</a></nav>
+</div></header>
+<main id="main" class="shell">
+<section class="intro" aria-labelledby="title"><div class="intro-grid">
+  <div>
+    <h1 id="title">From the bundle of cooriented lines to unexpected genus-one open books on Seifert fibered contact manifolds</h1>
+    <p class="byline">Eric Stenhede · University of Vienna</p>
+    <a class="primary" href="paper.pdf">Read the paper <span aria-hidden="true">↗</span> <small>(PDF)</small></a>
+  </div>
+  <figure>
+    <a class="hero-plate" href="animations/cotangent/index.html" aria-label="Rotate the genus-one page in the bundle of cooriented lines"><img src="figures/open-book-page.png" alt="The blue page in two charts, with the red Legendrian fiber in the solid torus on the right."></a>
+    <figcaption><span>A genus-one open book on <i>V</i> · Figure 2</span><a href="animations/cotangent/index.html">Rotate the page&nbsp;→</a></figcaption>
+  </figure>
+</div></section>
+<section id="figures" class="group" aria-labelledby="figures-title">
+  <h2 id="figures-title">Figures in the paper</h2>
+  <div class="spread">
+    <article>
+      <a class="plate" href="animations/morse/index.html" aria-label="Explore the levels in Figure 1"><img src="figures/morse-levels.png" alt="Level curves on a regular octagon, with the four curves of the critical level in color."></a>
+      <p class="meta">Figure 1 · §3.2, p. 11</p>
+      <h3>The Morse function on the octagon</h3>
+      <p class="summary">Move the level from the minimum at the center through the four saddles. Above the critical level, the arcs near the corners join into a single circle when opposite sides are identified.</p>
+      <div class="links"><a class="action" href="animations/morse/index.html">Animate the levels&nbsp;→</a><a href="animations/morse/height.html">Height graph</a><a href="figures/morse-levels.pdf">Figure 1 (PDF)</a></div>
+    </article>
+    <article>
+      <a class="plate" href="animations/cotangent/index.html" aria-label="Explore the page and the canonical contact planes"><img src="animations/cotangent/contact-overlay.png" alt="The genus-one page with samples of the canonical contact planes superimposed."></a>
+      <p class="meta">Figure 2 · §3.2, p. 12</p>
+      <h3>A genus-one page and its Legendrian fiber</h3>
+      <p class="summary">Rotate the two pieces of the blue page. At page angle zero, the red segment becomes an entire fiber when its endpoints are identified. It lies in the interior of this page, which has eight binding components.</p>
+      <div class="links"><a class="action" href="animations/cotangent/index.html">Explore the pages&nbsp;→</a><a href="animations/cotangent/frames.html">Lightweight viewer</a><a href="figures/open-book-page.pdf">Figure 2 (PDF)</a></div>
+    </article>
+  </div>
+  <p class="note">Page angle and fiber height are independent controls. Near a half-turn, the numerical mesh has a small mismatch at paired saddle midpoints. The equations and seam measurements are available in the <a href="animations/cotangent/model-notes.html">model notes</a>.</p>
+</section>
+<section id="stabilizations" class="group" aria-labelledby="stabilizations-title">
+  <h2 id="stabilizations-title">Stabilizing the open book on <i>V</i></h2>
+  <div class="experiment">
+    <a class="plate" href="experiments/stabilized-page/index.html" aria-label="Explore the whole stabilized page in the bundle charts"><img src="experiments/stabilized-page/preview.png" loading="lazy" alt="The embedded page in the octagon and cap, with positive Hopf insertions near the binding."></a>
+    <div><p class="meta">Section 3.3 · Supplementary construction</p><h3>From eight binding circles to eleven</h3>
+      <p class="summary">Add three positive Hopf bands, one at a time, to the distinguished genus-one page in the rotational model of <i>V</i>. The mesh shows the smooth plumbing in disjoint balls on the octagon side. The cap stays fixed, and positive stabilization preserves the supported contact structure up to isotopy.</p>
+      <div class="links"><a class="action" href="experiments/stabilized-page/index.html">Compare the four stages&nbsp;→</a></div>
+    </div>
+  </div>
+  <div class="studies" style="margin-top:1.55rem">
+    <article class="study">
+      <a class="thumb" href="experiments/positive-stabilizations/index.html" aria-label="Inspect the positive Hopf replacement inside a binding chart"><img src="experiments/positive-stabilizations/preview.png" loading="lazy" alt=""></a>
+      <div><h3>Inside a positive Hopf insertion</h3><p>Rotate the local replacement for a half-disk and vary its page angle. A diagram of the punctured torus records each new boundary component.</p><div class="links"><a href="experiments/positive-stabilizations/index.html">Explore the binding chart&nbsp;→</a></div></div>
+    </article>
+    <article class="study">
+      <a class="thumb" href="experiments/stabilized-fiber/index.html" aria-label="Inspect the stabilized Legendrian fiber"><img src="experiments/stabilized-fiber/preview.png" loading="lazy" alt=""></a>
+      <div><h3>Three negative stabilizations of the fiber</h3><p>Inspect three changes to the marked Legendrian fiber <i>L</i>. This study shows the original eight-binding page for reference. Its rotational model places <i>L</i> over a maximum.</p><div class="links"><a href="experiments/stabilized-fiber/index.html">Follow the knot&nbsp;→</a><a href="experiments/stabilized-fiber/lightweight.html">Lightweight viewer</a></div></div>
+    </article>
+  </div>
+</section>
+<section id="studies" class="group" aria-labelledby="studies-title">
+  <h2 id="studies-title">Further views</h2>
+  <div class="studies">
+    <article class="study">
+      <a class="thumb" href="animations/surface/index.html" aria-label="Trace the octagon edge identifications"><img src="animations/surface/preview.png" loading="lazy" alt=""></a>
+      <div><h3>Gluing the base surface</h3><p>Trace a point across one edge of the octagon. Identifying opposite sides by translation gives the closed genus-two surface.</p><div class="links"><a href="animations/surface/index.html">Trace the edges&nbsp;→</a></div></div>
+    </article>
+    <article class="study">
+      <a class="thumb" href="animations/cotangent/bundle.html" aria-label="Trace the circle bundle gluing"><img src="animations/cotangent/bundle.png" loading="lazy" alt=""></a>
+      <div><h3>Gluing the circle bundle</h3><p>Follow one circuit around the rim of the disk at a fixed fiber height. In the punctured-octagon chart it turns twice downward.</p><div class="links"><a href="animations/cotangent/bundle.html">Follow the gluing map&nbsp;→</a></div></div>
+    </article>
+    <article class="study">
+      <a class="thumb" href="animations/contact-element/index.html" aria-label="Follow a contact plane along one fiber"><img src="animations/contact-element/preview.png" loading="lazy" alt=""></a>
+      <div><h3>One canonical contact plane</h3><p>Turn a cooriented line in the tangent plane of the base. Its inverse image under the projection differential is the contact plane above it.</p><div class="links"><a href="animations/contact-element/index.html">Turn the line&nbsp;→</a></div></div>
+    </article>
+    <article class="study">
+      <a class="thumb" href="animations/boothby-wang/index.html" aria-label="Explore the Boothby–Wang example"><img src="animations/boothby-wang/preview.png" loading="lazy" alt=""></a>
+      <div><h3>The Boothby–Wang example</h3><p>On the Euler −1 bundle, the original boundary-twist book has genus two and one binding fiber. Turn its pages in the example of §§5.1–5.2, following Etgü and Ozbagci.</p><div class="links"><a href="animations/boothby-wang/index.html">Turn the pages&nbsp;→</a></div></div>
+    </article>
+  </div>
+</section>
+<section class="group" aria-labelledby="sources"><h2 id="sources">Mathematical sources</h2>
+  <p class="summary">Section 3 follows Giroux’s convex Morse construction in the setting of Massot’s <a href="https://www.imo.universite-paris-saclay.fr/~patrick.massot/files/exposition/genus.pdf"><i>Two remarks on the support genus question</i></a>. The choice of curves on the base comes from Dehornoy and Ozbagci’s <a href="https://doi.org/10.1142/S0129167X23501100"><i>Complex vs. convex Morse functions and geodesic open books</i></a>.</p>
+</section>
+</main>
+<footer><div class="shell"><span>Eric Stenhede · Supplementary material</span><a href="/math/support-genus/#main">Back to the paper ↑</a></div></footer>
+</body>
+</html>

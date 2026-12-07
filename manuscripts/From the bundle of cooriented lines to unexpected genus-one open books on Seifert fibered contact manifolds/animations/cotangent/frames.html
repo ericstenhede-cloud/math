@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A genus-one open book on V</title>
+<style>*{box-sizing:border-box}body{max-width:1080px;margin:auto;padding:20px clamp(14px,4vw,48px);font:16px/1.5 system-ui;color:#26363b;background:#fcfcfa}h1{font:400 clamp(27px,4vw,40px)/1.12 Georgia,serif;margin:20px 0 4px}nav,small{font-size:14px}a{color:#315e68}img{display:block;width:100%;height:auto;background:white}p{max-width:76ch}.controls,.group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.controls{gap:10px 18px;margin:12px 0}button,select{font:inherit;background:white;color:inherit;padding:5px 8px;border:1px solid #acb7b9;border-radius:4px}input{width:min(130px,35vw);accent-color:#345d71}output{font-variant-numeric:tabular-nums}.sub{color:#526873;margin:0 0 8px}body.embed{padding:10px;background:white}body.embed nav,body.embed header,body.embed footer{display:none}body.embed img{max-height:53vh;object-fit:contain}body.embed p{margin:4px 0}[hidden]{display:none!important}:focus-visible{outline:3px solid #247a9b;outline-offset:2px}</style>
+<nav><a href="../../index.html">All figures</a> · <a href="index.html">3D viewer</a></nav><header><h1>A genus-one open book on V</h1><p class="sub">Sampled pages · Fixed camera</p></header>
+<img id="frame" src="frames/00.webp" width="1050" height="640" alt="Distinguished page with binding, minimum fiber and canonical contact planes">
+<div class="controls"><select id="display" aria-label="Geometry shown"><option value="pages">Page and contact planes</option><option value="field">Contact planes only</option></select>
+<span class="group" id="pageControls"><button id="sweepPlay" aria-pressed="false">Play</button><label for="frameIndex">Page angle θ</label><input id="frameIndex" type="range" min="0" max="15" step="1" value="0"><output id="angle" for="frameIndex">0 turns</output></span>
+<span class="group"><label for="density">Plane density</label><input id="density" type="range" min="0" max="2" step="1" value="1"><output id="count" for="density">215 planes</output></span></div>
+<p id="caption"></p><footer><p id="pageNote">The smooth pages have genus one. At half a turn, the numerical mesh has small mismatches at paired sides. <a href="model-notes.html">Model notes</a></p></footer>
+<script>
+if(new URLSearchParams(location.search).has('embed'))document.body.classList.add('embed');
+const $=s=>document.querySelector(s),slider=$('#frameIndex'),density=$('#density'),mode=$('#display'),button=$('#sweepPlay'),picture=$('#frame'),angle=$('#angle'),counts=[39,215,981],folders=['low/','','dense/'];let timer=null;
+function show(){
+ const i=+slider.value,k=+density.value,field=mode.value==='field',n=counts[k],turn=i===0?'0 turns':i+'/16 turn';
+ picture.src='frames/'+folders[k]+(field?'field':String(i).padStart(2,'0'))+'.webp';
+ picture.alt=field?n+' canonical contact-plane samples in the two cut charts of V':'Adapted page at '+turn+', with binding, minimum fiber and '+n+' canonical contact-plane samples';
+ $('#count').value=n+' planes';angle.value=turn;density.setAttribute('aria-valuetext',n+' planes');slider.setAttribute('aria-valuetext',turn);
+ $('#pageControls').hidden=$('#pageNote').hidden=field;
+ $('#caption').textContent=field?'Gold patches sample the canonical contact planes over the punctured octagon and the minimum disk.':'Sixteen sampled pages span one turn. Binding, the red minimum fiber K, and the gold contact planes stay fixed as the page moves. K lies on the distinguished page at θ = 0.';
+}
+function stop(){clearInterval(timer);timer=null;button.textContent='Play';button.setAttribute('aria-pressed','false')}
+button.onclick=()=>{if(timer){stop();return}button.textContent='Pause';button.setAttribute('aria-pressed','true');timer=setInterval(()=>{slider.value=(Number(slider.value)+1)%16;show()},650)};
+slider.oninput=()=>{stop();show()};density.oninput=show;mode.onchange=()=>{stop();history.replaceState(null,'',location.pathname+location.search+(mode.value==='field'?'#field':''));show()};
+function preset(){stop();mode.value=location.hash==='#field'?'field':'pages';show()}window.addEventListener('hashchange',preset);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});preset();
+</script></html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A Morse function on the genus-two surface</title>
+<style>
+:root{--ink:#26363d;--muted:#596970;--rule:#dce2df;--teal:#176e72}*{box-sizing:border-box}body{margin:0;font:15px/1.48 "Segoe UI",Arial,sans-serif;color:var(--ink);background:white}main{max-width:1260px;margin:auto;padding:32px clamp(16px,4vw,60px)}h1{font:400 clamp(32px,3.7vw,53px)/1.08 Georgia,serif;letter-spacing:-.038em;margin:0 0 8px}header p{margin:0;max-width:85ch;color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);gap:clamp(18px,3.5vw,54px);margin-top:20px;align-items:start}.stage{border:1px solid var(--rule);border-radius:4px;background:#ffffff;overflow:hidden}.stage svg{display:block;width:100%;height:clamp(385px,65vh,680px)}aside{padding-top:4px}label,button,input,summary{cursor:pointer}button{color:var(--ink);background:#fff;border:1px solid #cbd3d1;border-radius:4px;padding:7px 12px;font:inherit}button:hover{background:#f0f4f2}button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}.range-heading,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}.range-heading label,h2,legend{font:600 16px/1.4 "Segoe UI",Arial,sans-serif}.range-heading output{font-variant-numeric:tabular-nums;color:var(--teal);font-weight:600}input[type=range]{width:100%;margin:13px 0 0;accent-color:var(--teal)}.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}#state{font:normal 22px Georgia,serif;margin:17px 0 5px}.note{color:var(--muted);margin:0;font-size:14px}#levelNote{min-height:62px}fieldset{margin:17px 0 0;padding:12px 0 0;border:0;border-top:1px solid var(--rule)}legend{float:left;width:100%;margin-bottom:7px}.toggle{clear:both;display:flex;align-items:center;gap:9px;padding:5px 0;font-size:14px}.toggle input{height:16px;width:16px;accent-color:var(--teal);margin-left:auto}.symbol{width:22px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px;height:14px}.guides:before,.disk:before{content:"";display:block;border-top:2px solid #82989c;width:22px}.disk:before{border-top:2px dashed #516a73}.ident:before{content:"";display:block;width:7px;height:7px;border:1.4px solid #677078;transform:rotate(45deg)}.points:before{content:"● ◇";font:12px "Segoe UI";color:#574c3c}.divide{width:22px;height:4px;background:linear-gradient(to right,#67518a 25%,#b7532a 25%,#b7532a 50%,#007e72 50%,#007e72 75%,#365b99 75%)}.actions{justify-content:start;margin-top:14px;flex-wrap:wrap;gap:7px}.legend-line{display:flex;align-items:center;flex-wrap:wrap;gap:15px;color:var(--muted);font-size:12px;margin-top:9px}.legend-line span{display:inline-flex;align-items:center;gap:5px}.icon-min,.icon-sad,.icon-max{width:9px;height:9px;display:inline-block}.icon-min{background:#273940;border-radius:50%}.icon-sad{border:1.5px solid #2b3a3d;background:#fff;transform:rotate(45deg)}.icon-max{border-radius:50%;border:1.5px solid #836548;background:#f2dcc1}details{margin-top:19px;padding-top:11px;border-top:1px solid var(--rule);color:var(--muted);font-size:13px}summary{color:var(--ink);font-weight:600}details p{margin:8px 0;max-width:97ch}.math{font-family:Georgia,serif;color:var(--ink)}.clean header,.clean aside,.clean .legend-line,.clean details{display:none}.clean main{padding:0;max-width:none}.clean .layout{display:block;margin:0}.clean .stage{border:0}.clean .stage svg{height:100dvh}.clean #return{display:block;position:fixed;left:-9999px}.clean #return:focus-visible{left:auto;right:8px;bottom:8px}#return{display:none}
+@media(max-width:700px){main{padding:21px 15px}.layout{grid-template-columns:1fr;margin-top:14px;gap:17px}.stage svg{height:clamp(270px,47vh,420px)}aside{padding:0}#levelNote{min-height:0}.actions{margin-top:9px}fieldset{margin-top:13px}#state{margin-top:11px}}
+.legend-line[hidden]{display:none}.symbol.ident:before{width:12px;height:7px;border:0;border-left:2px solid #66777c;border-right:2px solid #66777c;transform:skew(-15deg)}
+.trace{margin-top:19px;display:grid;gap:6px;font-weight:600}.trace select{padding:7px;font:inherit;font-weight:400;border:1px solid #cbd3d1;border-radius:4px;background:white;color:inherit}</style></head><body><main><nav aria-label="Figure navigation" style="margin-bottom:10px;font:13px system-ui"><a style="color:#365f6e" href="../../index.html">← All figures</a></nav>
+<header><h1>A Morse function on the genus-two surface</h1><p>Identify opposite sides by translation. The center is the minimum <i>q</i>, opposite side midpoints meet in four saddles, and the eight corners form a single maximum.</p></header>
+<div class="layout"><div><div id="stage" class="stage" aria-label="Contour drawing in the fundamental octagon"></div>
+<div class="legend-line" id="key"><span><i class="icon-min"></i>Minimum <i>q</i></span><span><i class="icon-sad"></i>Saddle</span><span><i class="icon-max"></i>Maximum</span></div></div>
+<aside><div class="range-heading"><label for="level">Level of <i>f</i></label><output id="value" for="level">0.00</output></div>
+<input id="level" type="range" min="-100" max="100" step="1" value="0"><div class="ends"><span>−1</span><span>0</span><span>+1</span></div>
+<div aria-live="polite"><h2 id="state">The middle critical level</h2><p class="note" id="levelNote"></p></div>
+<div class="actions"><a id="heightView" href="height.html" style="display:inline-block;padding:7px 12px;background:#1e6465;color:white;border-radius:4px;text-decoration:none">3D height graph</a><button id="play" type="button" aria-label="Play or pause the level sweep">Play</button><button id="zero">Middle level</button><button id="clean" title="Press Escape or double-click to return">Clean view</button><button id="save">Save SVG</button></div>
+<label class="trace" for="trace">Follow a circle of the middle level <select id="trace"><option value="-1">All four circles</option><option value="0">Violet</option><option value="1">Copper</option><option value="2">Green</option><option value="3">Blue</option></select></label><fieldset><legend>Show in the octagon</legend>
+<label class="toggle"><span class="symbol divide"></span>Distinguish the four circles<input id="colors" type="checkbox" checked></label>
+<label class="toggle" for="guides"><span class="symbol guides"></span>Reference contours <output id="guideCount" for="guides">4</output></label><input id="guides" type="range" min="0" max="12" value="4">
+<label class="toggle"><span class="symbol disk"></span>Disk boundary about q<input id="cap" type="checkbox" checked></label>
+<label class="toggle"><span class="symbol points"></span>Critical points<input id="points" type="checkbox" checked></label>
+<label class="toggle"><span class="symbol ident"></span>Paired sides<input id="pairs" type="checkbox" checked></label>
+</fieldset></aside></div>
+<details><summary>The function and side identifications</summary>
+<p>The translation octagon has circumradius one. Its meromorphic Bolza coordinate <span class="math">X</span> satisfies <span class="math">Y² = X − X⁵</span> and <span class="math">dZ = dX/(A Y)</span>, with <span class="math">A = 2.5189270468096536</span>. The signed Morse function is <span class="math">f = (|X| − 1)/(|X| + 1)</span>. The center has <span class="math">X = 0</span>, the common vertex has <span class="math">X = ∞</span>, and opposite midpoint pairs have <span class="math">X = 1, i, −1, −i</span> in counterclockwise order from the right. The smooth structure at the glued vertex uses the cube-root chart.</p>
+<p>Every regular contour is computed by integrating the Abelian differential on the circle <span class="math">|X| = (1+f)/(1−f)</span>. The gold and blue-green regions are the positive and negative disks. At a positive level the eight arcs join in the order of their sectors around the common vertex. Matching side marks indicate the four translation identifications. The dashed circle is the boundary of the disk about the minimum, <span class="math">|Z| = 0.32</span>.</p>
+<p>The middle level gives the genus-two configuration of Dehornoy and Ozbagci used in §3.1. Away from the six branch points, X is a local coordinate. At the extrema |X| or its reciprocal is the squared norm of a local coordinate. At each remaining branch point the quadratic term of f is a nonzero multiple of the real part of a complex square, giving a saddle.</p>
+</details><button id="return">Return to controls</button></main>
+<script id="octagon-geometry">
+const PI=Math.PI,A=2.5189270468096536,ap=Math.cos(PI/8),corner=[ap,Math.sin(PI/8)],capRadius=.32;
+const turn=(p,a)=>[p[0]*Math.cos(a)-p[1]*Math.sin(a),p[0]*Math.sin(a)+p[1]*Math.cos(a)];
+const vertices=Array.from({length:8},(_,i)=>turn(corner,i*PI/4));
+const midpoint=i=>[ap*Math.cos(i*PI/4),ap*Math.sin(i*PI/4)];
+const quad=[];
+for(let i=0;i<72;i++){
+ let x=Math.cos(PI*(i+.75)/(72+.5)),dp;
+ for(let j=0;j<24;j++){
+  let p0=1,p=x;for(let k=2;k<=72;k++){const q=((2*k-1)*x*p-(k-1)*p0)/k;p0=p;p=q}
+  dp=72*(x*p-p0)/(x*x-1);const next=x-p/dp;if(Math.abs(next-x)<4e-16){x=next;break}x=next;
+ }
+ const q=(1+x)/2,t=1-q*q;quad.push([t,2*q/((1-x*x)*dp*dp)]);
+}
+// In the lower disk X=w²; near the upper disk's corner X=u⁻². The
+// choice of branch sends u real positive from vertex 0 toward the right midpoint.
+function firstSector(value,sigma,positive=value>0){
+ if(value===-1)return [0,0];if(value===1)return corner.slice();
+ if(value===0&&(sigma===0||sigma===PI/4))return midpoint(sigma===0?0:1);
+ const rho=Math.sqrt((1-Math.abs(value))/(1+Math.abs(value))),angle=positive?-sigma:sigma;
+ const q=Math.pow(rho,8),qx=q*Math.cos(8*angle),qy=q*Math.sin(8*angle);
+ let re=0,im=0;for(const [t,weight] of quad){
+  const t8=Math.pow(t,8),x=1-t8*qx,y=-t8*qy,m=Math.hypot(x,y),sr=Math.sqrt((m+x)/2),si=y/(2*sr),fac=weight*(positive?t*t:1)/m;
+  re+=fac*sr;im-=fac*si;
+ }
+ if(positive){const [x,y]=turn([re,im],3*angle-PI/2);return [corner[0]+2*rho**3*x/A,corner[1]+2*rho**3*y/A]}
+ const [x,y]=turn([re,im],angle);return [2*rho*x/A,2*rho*y/A];
+}
+const curveCache=new Map();
+function contours(level){
+ if(curveCache.has(level))return curveCache.get(level);
+ const segment=Array.from({length:121},(_,j)=>firstSector(level,(PI/4)*Math.sin((PI/2)*j/120)**2));
+ const result=Array.from({length:8},(_,i)=>segment.map(p=>turn(p,i*PI/4)));
+ curveCache.set(level,result);return result;
+}
+const palette=['#67518a','#b7532a','#007e72','#365b99'];
+const numbers=a=>a.map(x=>(Math.abs(x)<.0000005?0:x).toFixed(5)).join(' ');
+const path=arr=>'M'+arr.map(numbers).join('L');
+const dAttr=arr=>'<path d="'+path(arr)+'"';
+function makeSVG(level,opt){
+ const zero=contours(0),active=contours(level);
+ let drawing='<path d="'+path(vertices)+'Z" fill="#fcf0db"/><path d="'+path(zero.flat())+'Z" fill="#e4f0ed"/>';
+ if(opt.guides){
+  for(const g of [-.36,.19,-.65,.42,-.15,.66,-.81,.085,-.50,.30,-.24,.54].slice(0,opt.guides))drawing+='<path d="'+contours(g).map(path).join('')+'" fill="none" stroke="'+(g<0?'#9ebdbd':'#c6ac85')+'" stroke-width=".0033"/>';
+ }
+ if(opt.cap)drawing+='<circle r="'+capRadius+'" fill="none" stroke="#58727a" stroke-width=".004" stroke-dasharray=".017 .015"/>';
+ for(let j=0;j<8;j++)drawing+=dAttr(zero[j])+' fill="none" stroke="'+(opt.colors?palette[j%4]:'#3a595d')+'" opacity="'+(opt.trace>=0&&opt.trace!==j%4?.13:level===0?1:.65)+'" stroke-width="'+(level===0?.011:.005)+'" stroke-linecap="round" stroke-linejoin="round"/>';
+ if(level!==0&&Math.abs(level)!==1){
+  const paths=active.map(path).join('');
+  drawing+='<path d="'+paths+'" fill="none" stroke="#fff" stroke-width=".019"/><path d="'+paths+'" fill="none" stroke="'+(level<0?'#0b626b':'#964e28')+'" stroke-width=".010" stroke-linecap="round" stroke-linejoin="round"/>';
+ }
+ drawing+='<path d="'+path(vertices)+'Z" fill="none" stroke="#66777c" stroke-width=".0045"/>';
+ // Each pair shares its symbol under the side translation, away from a saddle.
+ if(opt.pairs)for(let j=0;j<8;j++){
+  const n=midpoint(j),h=j*PI/4,sign=j<4?1:-1,side=turn([0,.17*sign],h),x=n[0]+side[0],y=n[1]+side[1];
+  const count=1+j%4,ticks=[];for(let n=0;n<count;n++){const offset=(n-(count-1)/2)*.013;ticks.push('M-.009 '+offset+'h.018')}
+  drawing+='<path transform="translate('+numbers([x,y])+') rotate('+(45*j)+')" d="'+ticks.join('')+'" stroke="#5a696c" stroke-width=".0035" stroke-linecap="round"/>';
+ }
+ if(opt.points||level===-1){
+  if(level===-1)drawing+='<circle r=".035" fill="none" stroke="#0b626b" stroke-width=".007"/>';
+  drawing+='<circle r=".013" fill="#273940"/>';
+ }
+ if(opt.points)for(let j=0;j<8;j++){
+  const [x,y]=midpoint(j);drawing+='<path transform="translate('+numbers([x,y])+')" d="M0 .017L.017 0L0 -.017L-.017 0Z" fill="#fff" stroke="#2b3a3d" stroke-width=".005"/>';
+ }
+ if(opt.points||level===1)for(const [x,y] of vertices){
+  if(level===1)drawing+='<circle cx="'+x+'" cy="'+y+'" r=".034" fill="none" stroke="#964e28" stroke-width=".007"/>';
+  drawing+='<circle cx="'+x+'" cy="'+y+'" r=".0125" fill="#f2dcc1" stroke="#836548" stroke-width=".0045"/>';
+ }
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="-1.075 -1.075 2.15 2.15" role="img" aria-labelledby="oct-title oct-desc"><title id="oct-title">Morse level '+level+' in the translation octagon</title><desc id="oct-desc">Reference contours: '+opt.guides+'. The center marks one minimum, four opposite midpoint pairs give four saddles, and the eight corner copies give one maximum after gluing.</desc><rect x="-1.075" y="-1.075" width="2.15" height="2.15" fill="#ffffff"/><g transform="scale(1 -1)">'+drawing+'</g></svg>';
+}
+const defaults={colors:true,guides:4,cap:true,points:true,pairs:true};
+</script>
+<script>
+const el=id=>document.getElementById(id),options={...defaults};let current=0;
+function update(){
+ current=Number(el('level').value)/100;el('heightView').href='height.html?level='+el('level').value;const sign=current<0?'−':current>0?'+':'';
+ el('value').value=sign+Math.abs(current).toFixed(2);el('stage').innerHTML=makeSVG(current,options);
+ const description=current===0?['The middle critical level','Each color follows one smooth circle through the paired sides. The four circles meet at four saddles.']:current===-1?['The minimum','The level consists of the single point at the center q. The entire marked Legendrian fiber lies above this point.']:current===1?['The maximum','The eight corner marks are copies of a single point on the glued surface.']:current<0?['Around the minimum','This level is one closed curve inside the negative disk. It lies wholly inside the octagon.']:['Around the maximum','The eight corner arcs join across opposite sides to give one closed curve around the common vertex.'];
+ if(current===0&&!options.colors)description[1]='The middle level consists of four smooth circles meeting at the four saddle points after the sides are glued.';
+ el('state').textContent=description[0];el('levelNote').textContent=description[1];el('key').hidden=!options.points;
+}
+el('level').addEventListener('input',update);el('guides').oninput=()=>{options.guides=Number(el('guides').value);el('guideCount').value=options.guides;update()};for(const id in options)if(id!=='guides')el(id).addEventListener('change',()=>{options[id]=el(id).checked;update()});
+el('trace').onchange=()=>{options.trace=Number(el('trace').value);el('level').value=0;el('colors').checked=options.colors=true;update()};el('zero').onclick=()=>{el('level').value=0;update()};
+function clean(value){document.body.classList.toggle('clean',value);if(!value)el('clean').focus()}
+el('clean').onclick=()=>clean(true);el('return').onclick=()=>clean(false);el('stage').ondblclick=()=>clean(!document.body.classList.contains('clean'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')clean(false)});
+el('save').onclick=()=>{const blob=new Blob([makeSVG(current,options)],{type:'image/svg+xml'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='octagon-morse-'+current.toFixed(2)+'.svg';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};update();
+
+const playbackSlider=document.getElementById('level');
+const playButton=document.getElementById('play');
+let playbackTimer;
+function pausePlayback(){
+  clearTimeout(playbackTimer);
+  playbackTimer=undefined;
+  playButton.textContent='Play';
+}
+function setLevelTick(tick){
+  playbackSlider.value=String(Math.max(-100,Math.min(100,Math.round(tick))));
+  update();
+}
+function advanceLevel(){
+  const tick=Number(playbackSlider.value);
+  if(tick===100){pausePlayback();return}
+  // Visit 0 exactly even when resuming from an odd slider tick.
+  const next=tick<0?Math.min(0,tick+2):Math.min(100,tick+2);
+  setLevelTick(next);
+  playbackTimer=setTimeout(advanceLevel,next===0?740:85);
+}
+let freshSweep=true;
+playButton.onclick=()=>{
+  if(playbackTimer!==undefined){pausePlayback();return}
+  if(freshSweep||Number(playbackSlider.value)===100)setLevelTick(-100);
+  freshSweep=false;
+  playButton.textContent='Pause';
+  playbackTimer=setTimeout(advanceLevel,350);
+};
+playbackSlider.addEventListener('input',()=>{freshSweep=false;pausePlayback()});
+for(const id of ['zero','trace']){
+  document.getElementById(id)?.addEventListener(id==='trace'?'change':'click',()=>{freshSweep=false;pausePlayback()});
+}
+const levelKey='morse-level:'+location.href.split(/[?#]/)[0].replace(/[^/]+$/,'');
+window.addEventListener('pagehide',()=>{
+  pausePlayback();
+  try{sessionStorage.setItem(levelKey,playbackSlider.value)}catch{}
+});
+window.addEventListener('pageshow',event=>{
+  const returned=event.persisted||performance.getEntriesByType('navigation')[0]?.type==='back_forward';
+  let tick=new URLSearchParams(location.search).get('level');
+  if(returned){try{tick=sessionStorage.getItem(levelKey)??tick}catch{}}
+  if(tick!==null&&Number.isFinite(Number(tick))){freshSweep=false;setLevelTick(Number(tick))}
+});
+</script></body></html>

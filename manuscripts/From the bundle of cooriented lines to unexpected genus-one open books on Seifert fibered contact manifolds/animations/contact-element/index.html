@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contact planes along a fibre · Unit cotangent bundle</title><style>
+*{box-sizing:border-box}body{max-width:1000px;margin:auto;padding:clamp(16px,4vw,48px);background:#faf9f5;color:#182f38;font:16px/1.55 system-ui,sans-serif}a{color:#176864}nav{display:flex;gap:22px;flex-wrap:wrap;font-size:14px}h1{font:normal clamp(31px,5vw,52px)/1.1 Georgia,serif;margin:26px 0 10px}p{max-width:78ch;margin:12px 0}figure{margin:23px 0;border:1px solid #cad6d1;background:white;border-radius:12px;overflow:hidden}.panels{display:grid;grid-template-columns:1fr 1fr}.panels svg{display:block;width:100%;height:auto}.tools{background:#edf1ed;border-top:1px solid #d5dad6;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}button{background:white;border:1px solid #889e9e;border-radius:6px;padding:5px 15px;color:inherit;font:inherit;cursor:pointer}input{accent-color:#057c78;width:min(34vw,270px)}output{font-variant-numeric:tabular-nums}svg text{font:14px system-ui;fill:#3b5961}svg .heading{font:19px Georgia;fill:#183c43}.formula{font-family:Georgia,serif;font-size:19px} @media(max-width:540px){.panels{grid-template-columns:1fr}.panels svg{max-height:270px}}
+.samples{display:flex;align-items:center;gap:12px;flex-wrap:wrap;width:100%}.tools output{min-width:4.5em}.tools input{min-height:26px}.tools label{font-size:15px} @media(max-width:540px){.samples{gap:8px}.tools{gap:8px}.panels svg{max-height:360px}.tools input{flex:1;min-width:80px}}
+</style>
+<nav><a href="../../index.html">← Figure index</a><a href="../cotangent/index.html#contact">Contact planes on V ↗</a></nav>
+<h1>Contact planes along a fibre</h1><p>A point of the unit cotangent bundle <i>V</i> records a base point and a unit covector. Follow the marked Legendrian fibre K over the minimum q of the Morse function. The covector turns clockwise, and its kernel turns with it.</p>
+<figure><div class="panels"><svg id="bundle" viewBox="0 0 400 400" role="img" aria-label="Cut fibre with evenly spaced sample planes, the selected contact plane in amber, and its positive normal"></svg><svg id="base" viewBox="0 0 400 400" role="img" aria-label="Base tangent plane with the rotating kernel line and positive covector direction"></svg></div>
+<div class="tools"><button id="play">Play</button><label for="tau">Fibre coordinate τ</label><input id="tau" type="range" min="0" max="1" step=".001" value=".33"><output id="value"></output><div class="samples"><label for="count">Background planes</label><input id="count" type="range" min="0" max="12" value="6"><output id="total" for="count"></output></div></div></figure>
+<p>Each pale teal patch represents the tangent plane at its centre on K. The amber plane follows the selected height and contains the vertical fibre direction and the amber base line. A tangent vector lies in the contact plane exactly when its projection lies on that line. The dark teal arrow shows the positive normal selected by the covector in these Euclidean base coordinates.</p>
+<p class="formula">α = cos(2πτ) dx − sin(2πτ) dy.<br>ξ = ker α = span{∂<sub>τ</sub>, sin(2πτ) ∂<sub>x</sub> + cos(2πτ) ∂<sub>y</sub>}.</p>
+<p>Patches that cross the cut continue at the other end of the drawing. At half a turn, the kernel directions repeat in the product coordinates and the coorientation reverses. At one full turn, the top and bottom faces are identified. The moving point returns to the same cooriented contact element.</p>
+<script>
+const tau=document.querySelector('#tau'),play=document.querySelector('#play'),T=2*Math.PI;
+function line(a,b,color,width,dash=''){return '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>'}
+function text(x,y,label,cls=''){return '<text x="'+x+'" y="'+y+'" class="'+cls+'">'+label+'</text>'}
+function circle(x,y,r,fill){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'"/>'}
+function arrow(a,b){const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l;return line(a,b,'#08635f',3)+'<polygon fill="#08635f" points="'+[b,[b[0]-10*ux+4*uy,b[1]-10*uy-4*ux],[b[0]-10*ux-4*uy,b[1]-10*uy+4*ux]].join(' ')+'"/>'}
+function render(){
+ const t=+tau.value,angle=T*t,s=Math.sin(angle),c=Math.cos(angle),amber='#a55d19',grey='#b4c3c4';
+ const P=(x,y,z)=>[189+105*x+42*y,324+14*x-28*y-225*z],B=(x,y)=>[198+86*x,202-86*y];
+ let b=text(14,29,'Lift to the circle bundle','heading');
+ for(const z of [0,1]){const verts=Array.from({length:73},(_,j)=>P(Math.cos(T*j/72),Math.sin(T*j/72),z));b+='<polygon points="'+verts.join(' ')+'" fill="#f3f6f3" stroke="'+grey+'"/>';b+=text(290,P(0,0,z)[1]+5,'τ = '+z)}
+ b+=line(P(0,0,0),P(0,0,1),'#667f82',2,'5 4');
+ const count=Number(document.querySelector('#count').value);
+ function patch(height,selected){
+   const sin=Math.sin(T*height),cos=Math.cos(T*height);
+   const length=selected?.91:.71,half=selected?.053:.026;
+   const point=(d,z)=>P(length*sin*d,length*cos*d,z);
+   let draw='';
+   for(const shift of [-1,0,1]){
+     const z=height+shift,lo=Math.max(0,z-half),hi=Math.min(1,z+half);
+     if(hi<=lo)continue;
+     const fill=selected?'#f2b04d':'#7ba9a4',stroke=selected?amber:'#5b8985';
+     draw+='<polygon points="'+[point(-1,lo),point(1,lo),point(1,hi),point(-1,hi)].join(' ')+'" fill="'+fill+'" fill-opacity="'+(selected?.74:.29)+'" stroke="'+stroke+'" stroke-width="'+(selected?1.4:.75)+'"/>';
+     if(z>=0&&z<=1){
+       draw+=line(point(-1,z),point(1,z),stroke,selected?3:1.2);
+       if(selected)draw+=arrow(P(0,0,z),P(.76*cos,-.76*sin,z));
+       draw+=circle(...P(0,0,z),selected?4:2,selected?'#173f47':'#557c77');
+     }
+   }
+   return draw;
+ }
+ for(let i=0;i<count;i++)b+=patch(i/count,false);
+ b+=patch(t,true);
+ b+=line([83,373],[104,373],'#648d88',3)+text(111,378,'Sample on K')+line([219,373],[240,373],amber,3)+text(247,378,'Selected plane');
+ document.querySelector('#total').textContent=String(count);
+ document.querySelector('#bundle').innerHTML=b;
+ let g=text(14,29,'Projection to the base','heading')+circle(198,202,88,'#f1f5f2')+line(B(-1.3,0),B(1.3,0),grey,1)+line(B(0,-1.3),B(0,1.3),grey,1)+text(317,207,'x')+text(206,95,'y');
+ g+=line(B(-s,-c),B(s,c),amber,4)+arrow(B(0,0),B(.91*c,-.91*s))+circle(...B(0,0),4,'#173f47');
+ g+=line([68,349],[88,349],amber,3)+text(95,354,'Kernel line')+arrow([194,349],[215,349])+text(222,354,'Positive normal');
+ document.querySelector('#base').innerHTML=g;document.querySelector('#value').textContent=t.toFixed(3)+' turns';
+}
+let playing=false,start,origin;
+function stop(){playing=false;play.textContent='Play'}
+function frame(now){if(!playing)return;tau.value=(origin+(now-start)/10000)%1;render();requestAnimationFrame(frame)}
+play.onclick=()=>{if(playing){stop();return}playing=true;start=performance.now();origin=+tau.value;play.textContent='Pause';requestAnimationFrame(frame)};
+document.querySelector('#count').oninput=render; tau.oninput=()=>{stop();render()};render();
+</script></html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The genus-two surface · Translation octagon</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#25383c;background:#fff;font:16px/1.53 "Segoe UI",Arial,sans-serif}main{max-width:1160px;margin:auto;padding:28px clamp(16px,4vw,60px) 46px}a{color:#24686b}nav{font-size:14px}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.12}h1{font-size:clamp(34px,4vw,54px);letter-spacing:-.04em;margin:20px 0 10px}h2{font-size:25px;margin:0 0 12px}.lead{max-width:76ch;color:#4c6165;margin:0 0 25px}.layout{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(16px,4vw,50px);align-items:center}figure{margin:0}svg{width:100%;height:auto;display:block;background:#f7f8f4;border-radius:8px}figcaption{margin-top:8px;font-size:14px;color:#516165}fieldset{border:0;padding:0;margin:0 0 20px}legend,label{font-size:15px;font-weight:600;margin-bottom:8px}button{font:inherit;background:white;color:#243f43;border:1px solid #aebebb;border-radius:4px;padding:7px 13px;cursor:pointer}button[aria-pressed=true],#play{background:#215e60;border-color:#215e60;color:white}button:focus-visible,input:focus-visible{outline:3px solid #ba6e19;outline-offset:3px}.choices{display:flex;gap:6px;flex-wrap:wrap}input{width:100%;accent-color:#215e60;margin:5px 0 12px}#state{min-height:3em;font-size:15px}aside section{margin-top:24px;padding-top:20px;border-top:1px solid #d6dfda}p{margin:8px 0}.equation{font-family:Georgia,serif;font-size:22px}input[type=range]{cursor:pointer}@media(max-width:720px){.layout{grid-template-columns:1fr}figure{max-width:540px}main{padding-top:18px}}
+</style></head>
+<body><main><nav><a href="../../index.html">← Figure atlas</a></nav><h1>The genus-two surface</h1>
+<p class="lead">Glue opposite sides of a regular octagon by translation. A path that leaves through one side continues through its partner in exactly the same direction.</p>
+<div class="layout"><figure><svg id="stage" viewBox="-1.14 -1.14 2.28 2.28" role="img" aria-labelledby="title description"><title id="title">Crossing an identified side of the translation octagon</title><desc id="description">Four pairs of sides are identified by matching arrows. The moving point appears at both sides at the instant of crossing.</desc></svg><figcaption>Matching letters and arrows identify the same oriented edge. All eight corner dots represent one point.</figcaption></figure>
+<aside><h2>Cross a paired side</h2><fieldset><legend>Edge pair</legend><div class="choices" id="pairs"></div></fieldset><label for="along">Position along the selected edge · <output id="alongValue" for="along">65%</output></label><input id="along" type="range" min="5" max="95" step="1" value="65"><label for="progress">Position along the path</label><input id="progress" type="range" min="0" max="100" step="1" value="50"><div class="choices"><button id="play" type="button">Play crossing</button><button id="seam" type="button">At the seam</button></div><p id="state"></p>
+<section><h2>Why genus two?</h2><p>The eight corners form one vertex. The eight sides form four edges. The interior gives one face.</p><p class="equation">χ = 1 − 4 + 1 = −2</p><p>Each paired side has two incident half-disks. The eight corner sectors join cyclically into a disk. The resulting surface is closed and orientable, so χ = 2 − 2g gives <strong>g = 2</strong>.</p></section></aside></div></main>
+<script>
+const svg=document.querySelector('#stage'),slider=document.querySelector('#progress'),play=document.querySelector('#play');
+const pi=Math.PI, ap=Math.cos(pi/8), col=['#096d6c','#99532d','#755899','#42699c'], letters='ABCD';
+const vertex=i=>[Math.cos(pi/8+i*pi/4),Math.sin(pi/8+i*pi/4)];
+const vertices=Array.from({length:8},(_,i)=>vertex(i)),pt=p=>p.join(','), list=vertices.map(pt).join(' ');
+let pair=0,frame=0;
+const path=(a,b,color,width,dash='')=>'<path d="M'+pt(a)+'L'+pt(b)+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
+const dot=(p,r,fill,stroke='none')=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width=".008"/>';
+function coords(i,r,t){const a=i*pi/4;return [r*Math.cos(a)-t*Math.sin(a),r*Math.sin(a)+t*Math.cos(a)]}
+function render(){
+ const u=Number(slider.value)/100, color=col[pair], offset=(Number(document.querySelector('#along').value)/50-1)*Math.sin(pi/8), reach=.52;
+ let body='<defs><clipPath id="oct"><polygon points="'+list+'"/></clipPath></defs><g transform="scale(1 -1)"><polygon points="'+list+'" fill="#fffef9"/><g clip-path="url(#oct)">';
+ for(const sign of [-1,1]){
+   const side=sign*ap;
+   body+=path(coords(pair,side,offset-.16),coords(pair,side,offset+.16),color+'24',.17);
+   body+=path(coords(pair,side-sign*reach,offset),coords(pair,side,offset),color,.012,'.025 .025');
+ }
+ body+='</g>';
+ for(let i=0;i<8;i++){
+   const j=i%4,c=col[j],angle=j*pi/4, tangent=[-Math.sin(angle),Math.cos(angle)];
+   body+=path(vertex(i-1),vertex(i),c,j===pair?.024:.012);
+   const m=coords(i,ap,0), a=[m[0]-.042*tangent[0],m[1]-.042*tangent[1]], b=[m[0]+.042*tangent[0],m[1]+.042*tangent[1]],normal=[tangent[1],-tangent[0]];
+   const tri=[b,[a[0]+.027*normal[0],a[1]+.027*normal[1]],[a[0]-.027*normal[0],a[1]-.027*normal[1]]];
+   body+='<polygon points="'+tri.map(pt).join(' ')+'" fill="'+c+'"/>';
+   const l=coords(i,1.035,0);body+='<text x="'+l[0]+'" y="'+(-l[1])+'" transform="scale(1 -1)" fill="'+c+'" text-anchor="middle" dominant-baseline="central" font-family="Georgia, serif" font-size=".102">'+letters[j]+'</text>';
+ }
+ vertices.forEach(v=>body+=dot(v,.022,'#f8e3b2','#755a2d'));
+ const distance=(2*u-1)*reach;
+ const radial=u<.5?[ap+distance]:u>.5?[-ap+distance]:[ap,-ap];
+ for(const r of radial){const p=coords(pair,r,offset);body+=dot(p,.048,'#fff',color)+dot(p,.027,color);}
+ svg.querySelector('g')?.remove();svg.querySelector('defs')?.remove();svg.insertAdjacentHTML('beforeend',body+'</g>');
+ document.querySelector('#state').textContent=u===.5?'At the seam, the two dots are the same point on the surface.':u<.5?'The point approaches side '+letters[pair]+' along the dotted path.':'The point continues inward from the paired side '+letters[pair]+'.';
+}
+function stop(){cancelAnimationFrame(frame);frame=0;play.textContent='Play crossing';}
+for(let i=0;i<4;i++){const btn=document.createElement('button');btn.textContent=letters[i];btn.type='button';btn.setAttribute('aria-label','Trace edge pair '+letters[i]);btn.setAttribute('aria-pressed',String(i===0));btn.onclick=()=>{stop();pair=i;document.querySelectorAll('#pairs button').forEach((el,k)=>el.setAttribute('aria-pressed',String(k===i)));render()};document.querySelector('#pairs').append(btn);}
+document.querySelector('#along').oninput=e=>{document.querySelector('#alongValue').value=e.target.value+'%';render()};
+slider.oninput=()=>{stop();render()};document.querySelector('#seam').onclick=()=>{stop();slider.value=50;render()};
+play.onclick=()=>{if(frame){stop();return}const start=performance.now();play.textContent='Pause';function tick(now){const t=(now-start)/1000;slider.value=t<1.6?Math.round(t/1.6*50):t<2.4?50:Math.min(100,50+Math.round((t-2.4)/1.6*50));render();if(t>=4){stop();return}frame=requestAnimationFrame(tick)}frame=requestAnimationFrame(tick)};render();
+</script></body></html>
